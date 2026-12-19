@@ -5,7 +5,7 @@ import type { CrewContext } from "./agents/context.ts";
 import { CircuitBreaker, DEFAULT_RETRY_DELAYS_MS } from "./agents/breaker.ts";
 import { TargetChecks } from "./agents/checks.ts";
 import { Crew } from "./agents/crew.ts";
-import { writeMorningReport } from "./agents/reporter.ts";
+import { notifyMorningReport, writeMorningReport, type WrittenReport } from "./agents/reporter.ts";
 import { exec } from "./clients/exec.ts";
 import { BRANCH_PREFIX, GitClient } from "./clients/git.ts";
 import { GitHubClient } from "./clients/github.ts";
@@ -13,11 +13,12 @@ import { SonarClient } from "./clients/sonar.ts";
 import { TirionAgent } from "./clients/tirion.ts";
 import { ConfigError, createRedactor, loadConfig, type Config } from "./config.ts";
 import { RunLog } from "./log.ts";
+import { loadRiskyRules } from "./rules.ts";
 import { CheckpointStore } from "./state/checkpoints.ts";
 import { Ledger } from "./state/ledger.ts";
 import { requeueInfrastructureFailures } from "./state/requeue.ts";
 import { CycleSchedule } from "./state/schedule.ts";
-import { sleep } from "./time.ts";
+import { nightIdFor, sleep } from "./time.ts";
 
 type Mode = "start" | "crew" | "once" | "dry-run" | "report" | "requeue";
 
@@ -57,9 +58,10 @@ async function runCrew(mode: "crew" | "once" | "dry-run"): Promise<void> {
   const config = loadConfig(process.env);
   const dryRun = mode === "dry-run";
   const dir = stateDir(dryRun);
-  const redact = createRedactor([config.sonarToken, config.githubToken]);
+  const redact = createRedactor([config.sonarToken, config.githubToken, config.discordWebhookUrl ?? ""]);
   const log = new RunLog(RUNS_DIR, redact);
   const ledger = new Ledger(join(dir, "issues"));
+  const riskyRules = loadRiskyRules();
   const stop = new AbortController();
   const tirion = new TirionAgent({
     repoPath: config.targetRepoPath,
@@ -81,7 +83,8 @@ async function runCrew(mode: "crew" | "once" | "dry-run"): Promise<void> {
       dryRun,
       maxAttempts: 3,
       gatePollMs: 60_000,
-      retryDelaysMs: DEFAULT_RETRY_DELAYS_MS
+      retryDelaysMs: DEFAULT_RETRY_DELAYS_MS,
+      riskyRules
     },
     ledger,
     checkpoints: new CheckpointStore(join(dir, "checkpoints")),
@@ -90,17 +93,34 @@ async function runCrew(mode: "crew" | "once" | "dry-run"): Promise<void> {
     github: new GitHubClient(config.githubToken, config.targetRepo),
     sonar: new SonarClient(config.sonarToken, config.sonarProjectKey),
     codingAgent: tirion,
-    checks: new TargetChecks(exec, config.targetRepoPath),
+    checks: new TargetChecks(exec, config.targetRepoPath, { pythonBin: config.pythonBin, ruffBin: config.ruffBin }),
     breaker: new CircuitBreaker(),
     now: () => new Date(),
     sleep: (ms) => sleep(ms, stop.signal)
   };
-  const report = () => {
+  const report = (nightId?: string): WrittenReport | undefined => {
     try {
-      writeMorningReport({ ledger, runsDir: RUNS_DIR, log, dryRun });
+      return writeMorningReport({ ledger, runsDir: RUNS_DIR, log, dryRun }, nightId);
     } catch (error) {
       log.write({ agent: "reporter", event: "report_error", result: "error", detail: error instanceof Error ? error.message : String(error) });
+      return undefined;
     }
+  };
+  // The end of a night: the overnight crew posts the final report (Discord, when configured). Test modes do not post.
+  const endOfNight = async (nightId?: string): Promise<void> => {
+    const written = report(nightId);
+    if (written && mode === "crew") await notifyMorningReport(written, { webhookUrl: config.discordWebhookUrl, reportUrlBase: config.reportUrlBase, log });
+  };
+  let currentNight = nightIdFor(new Date());
+  const afterCycle = (): void => {
+    const night = nightIdFor(new Date());
+    if (night === currentNight) {
+      report();
+      return;
+    }
+    const finished = currentNight;
+    currentNight = night;
+    void endOfNight(finished);
   };
   const fatal = (kind: string) => (error: unknown) => {
     log.write({ agent: "crew", event: "crash", result: kind, detail: error instanceof Error ? (error.stack ?? error.message) : String(error) });
@@ -113,8 +133,7 @@ async function runCrew(mode: "crew" | "once" | "dry-run"): Promise<void> {
     process.on(signal, () => {
       log.write({ agent: "crew", event: "shutdown", result: signal });
       stop.abort();
-      report();
-      process.exit(130);
+      void endOfNight().finally(() => process.exit(130));
     });
   }
 
@@ -122,21 +141,21 @@ async function runCrew(mode: "crew" | "once" | "dry-run"): Promise<void> {
   await assertSafeCheckout(git, config);
   await tirion.prepare();
   const swept = await tirion.sweepStale();
-  if (swept > 0) log.write({ agent: "crew", event: "crash_recovery", result: `${swept} stale Tirion session(s) marked failed` });
+  if (swept > 0) log.write({ agent: "crew", event: "stale_sessions_swept", result: `${swept} stale Tirion session(s) marked failed` });
 
   const crew = new Crew(ctx);
   try {
     if (mode === "crew") {
       await crew.recoverUnfinished();
       report();
-      await crew.runForever(new CycleSchedule(dir, config.cycleMinutes), stop.signal, report);
+      await crew.runForever(new CycleSchedule(dir, config.cycleMinutes), stop.signal, afterCycle);
     } else {
       const limit = mode === "once" ? 1 : maxIssuesArg(process.argv);
       const recovered = await crew.recoverUnfinished(limit);
       if (!recovered.paused && recovered.processed < limit) await crew.runCycle(limit - recovered.processed);
     }
   } finally {
-    report();
+    await endOfNight();
     tirion.dispose();
     log.write({ agent: "crew", event: "shutdown", result: "finished" });
   }
@@ -190,14 +209,23 @@ function requeue(args: readonly string[]): void {
   console.log(`Requeued ${requeued.length} issue(s)${dryRun ? " in the dry-run state" : ""}.`);
 }
 
+/** `npm run report -- [--dry-run] [YYYY-MM-DD]`: write the morning report now, and post it to Discord when configured. */
+async function reportCommand(args: readonly string[]): Promise<void> {
+  loadEnv();
+  const dryRun = args.includes("--dry-run");
+  const webhookUrl = process.env.DISCORD_WEBHOOK_URL?.trim() || undefined;
+  const log = new RunLog(RUNS_DIR, createRedactor([process.env.SONAR_TOKEN ?? "", process.env.GITHUB_TOKEN ?? "", webhookUrl ?? ""]), { echo: false });
+  const written = writeMorningReport({ ledger: new Ledger(join(stateDir(dryRun), "issues")), runsDir: RUNS_DIR, dryRun }, args.find((arg) => /^\d{4}-\d{2}-\d{2}$/.test(arg)));
+  console.log(`${written.topLine}\nWrote ${written.path}`);
+  if (!dryRun && (await notifyMorningReport(written, { webhookUrl, reportUrlBase: process.env.REPORT_URL_BASE?.trim() || undefined, log }))) console.log("Posted to Discord.");
+}
+
 async function main(): Promise<void> {
   const mode = (process.argv[2] ?? "start") as Mode;
   try {
     if (mode === "start") await watchdog();
     else if (mode === "report") {
-      loadEnv();
-      const dryRun = process.argv.includes("--dry-run");
-      console.log(`Wrote ${writeMorningReport({ ledger: new Ledger(join(stateDir(dryRun), "issues")), runsDir: RUNS_DIR, dryRun }, process.argv.find((arg) => /^\d{4}-\d{2}-\d{2}$/.test(arg)))}`);
+      await reportCommand(process.argv.slice(3));
     } else if (mode === "requeue") requeue(process.argv.slice(3));
     else if (mode === "crew" || mode === "once" || mode === "dry-run") await runCrew(mode);
     else throw new ConfigError(`Unknown mode "${mode}". Use start, once, dry-run, report or requeue.`);

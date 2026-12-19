@@ -48,6 +48,15 @@ describe("triage", () => {
     assert.equal(run([sonarIssue()], [], -3).queued.length, 0);
   });
 
+  it("sends risky rules to a human, outside the nightly limit", () => {
+    const riskyReason = (rule: string) => (rule.startsWith("pythonsecurity:") ? "security-sensitive, needs review" : undefined);
+    const issues = [sonarIssue({ key: "S", rule: "pythonsecurity:S2076" }), sonarIssue({ key: "K" })];
+    const result = triage({ issues, processedKeys: new Set(), remainingTonight: 1, riskyReason });
+    assert.deepEqual(result.needsHuman.map((entry) => [entry.issue.key, entry.reason]), [["S", "security-sensitive, needs review"]]);
+    assert.deepEqual(result.queued.map((issue) => issue.key), ["K"]);
+    assert.deepEqual(triage({ issues, processedKeys: new Set(["S"]), remainingTonight: 1, riskyReason }).needsHuman, [], "a processed key is not sent twice");
+  });
+
   it("ignores a key listed twice", () => {
     assert.equal(run([sonarIssue(), sonarIssue()]).queued.length, 1);
   });

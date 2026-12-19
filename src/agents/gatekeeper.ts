@@ -1,4 +1,5 @@
 import type { CheckResult, IssueRecord } from "../state/ledger.ts";
+import { classifyFailure } from "./breaker.ts";
 import { errorMessage, needsHuman, retryOrNeedsHuman, type CrewContext } from "./context.ts";
 import { shouldRun, type StepOutcome } from "./fixer.ts";
 
@@ -17,10 +18,15 @@ export function commitMessage(rule: string, message: string): string {
   return `${head}${short.length > room ? `${short.slice(0, room - 1).trimEnd()}…` : short}`;
 }
 
+export const UNVERIFIED_RESULT = "unverified: no check applies to this file";
+
+/** A fix counts as verified only when at least one check ran and every check passed. */
+export const isVerified = (record: IssueRecord): boolean => record.verified ?? (record.checks.length > 0 && record.checks.every((check) => check.ok));
+
 export function pullRequestBody(record: IssueRecord, projectKey: string): string {
   const checks = record.checks.length
     ? record.checks.map((check) => `- ${check.ok ? "✅" : "❌"} \`${check.name}\`${check.ok ? "" : `: ${check.summary.split("\n")[0]}`}`).join("\n")
-    : "- No type check, lint or test script was found for this file's package.";
+    : "> [!WARNING]\n> **Unverified.** No type check, lint, test or compile check applies to this file, so nothing was run. Review the change by hand.";
   return [
     "Automated fix by **Night Medic** for one SonarQube issue. Please review before merging.",
     "",
@@ -31,6 +37,7 @@ export function pullRequestBody(record: IssueRecord, projectKey: string): string
     `| File | \`${record.file}\`${record.line === undefined ? "" : ` line ${record.line}`} |`,
     `| Message | ${record.message.replace(/\|/g, "\\|")} |`,
     `| Attempt | ${record.attempt} |`,
+    `| Verified | ${isVerified(record) ? "yes" : "**no (unverified)**"} |`,
     "",
     "### Checks run before this pull request",
     checks,
@@ -64,20 +71,23 @@ export async function checkChange(ctx: CrewContext, key: string, attempt: number
   try {
     checks = await ctx.checks.run(record.file);
   } catch (error) {
+    // A check tool that cannot start (python or npm missing) is our setup, not the fix: let the circuit breaker see it.
+    if (classifyFailure(error) === "infrastructure") throw error;
     checks = [{ name: "run checks", ok: false, summary: errorMessage(error) }];
   }
   const failed = checks.filter((check) => !check.ok);
   for (const check of checks) {
     ctx.log.write({ agent: "gatekeeper", event: "check", issueKey: key, stage: "checking", result: check.ok ? "pass" : "fail", detail: check.name });
   }
-  record = ctx.ledger.update(key, { checks, checksPassed: failed.length === 0 });
+  record = ctx.ledger.update(key, { checks, checksPassed: failed.length === 0, verified: checks.length > 0 && failed.length === 0 });
   if (failed.length > 0) {
     // Decide first: a paused cycle leaves the change in place so the check can resume; a retry starts from a clean branch.
     const next = retryOrNeedsHuman(ctx, record, "gatekeeper", `checks failed: ${failed.map((check) => check.name).join(", ")}`, Date.now() - started);
     await ctx.git.discardChanges();
     return outcome(next);
   }
-  ctx.log.write({ agent: "gatekeeper", event: "checks_passed", issueKey: key, stage: "checking", result: `${checks.length} check(s)`, durationMs: Date.now() - started });
+  const result = checks.length > 0 ? `verified: ${checks.length} check(s) passed` : UNVERIFIED_RESULT;
+  ctx.log.write({ agent: "gatekeeper", event: "checks_passed", issueKey: key, stage: "checking", result, durationMs: Date.now() - started });
   return outcome(record);
 }
 

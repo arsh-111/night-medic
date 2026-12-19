@@ -1,0 +1,7 @@
+{
+  "needsHuman": {
+    "reason": "security-sensitive, needs review",
+    "prefixes": ["pythonsecurity:", "javasecurity:", "jssecurity:", "tssecurity:", "docker:"],
+    "rules": ["python:S2068", "typescript:S2068"]
+  }
+}

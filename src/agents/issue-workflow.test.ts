@@ -6,6 +6,8 @@ import { Ledger } from "../state/ledger.ts";
 import { FakeAgent, testCrew, type TestCrew } from "../test-support/fakes.ts";
 import type { CrewContext } from "./context.ts";
 import { IssueWorkflow } from "./issue-workflow.ts";
+import { DISCARDED_PARTIAL_EDITS } from "./fixer.ts";
+import { UNVERIFIED_RESULT, pullRequestBody } from "./gatekeeper.ts";
 
 const ISSUE = { key: "AX-1", rule: "typescript:S1854", message: "Remove this useless assignment.", severity: "MAJOR", file: "frontend/src/app.ts", line: 12 };
 
@@ -49,6 +51,22 @@ describe("issue workflow", () => {
     assert.ok(crew.git.calls.includes("push night-medic/AX-1"));
     assert.deepEqual(record.history.map((entry) => entry.stage), ["queued", "fixing", "fixed", "checking", "pr_opened"]);
     assert.ok(crew.ctx.checkpoints.load(ISSUE.key), "checkpoint saved");
+    assert.equal(record.verified, true);
+    assert.match(pullRequestBody(record, "proj"), /\| Verified \| yes \|/);
+    assert.equal(crew.log.events.some((event) => event.event === "discarded_partial_edits"), false, "nothing to discard on a fresh attempt");
+  });
+
+  it("marks a fix with no applicable check as unverified, in the record, the log and the PR body", async () => {
+    const crew = testCrew();
+    queue(crew);
+    crew.checks.results = [];
+    const record = await new IssueWorkflow(crew.ctx).process(ISSUE.key);
+    assert.equal(record.stage, "pr_opened");
+    assert.equal(record.verified, false);
+    assert.equal(crew.log.events.find((event) => event.event === "checks_passed")?.result, UNVERIFIED_RESULT);
+    const body = pullRequestBody(record, "proj");
+    assert.match(body, /\*\*Unverified\.\*\* No type check, lint, test or compile check applies/);
+    assert.match(body, /\| Verified \| \*\*no \(unverified\)\*\* \|/);
   });
 
   it("resumes after a crash during Tirion without redoing the branch step", async () => {
@@ -66,6 +84,10 @@ describe("issue workflow", () => {
     assert.equal(record.stage, "pr_opened");
     assert.equal(crew.git.calls.includes("pullBase"), false, "prepare_branch was not run again");
     assert.ok(crew.git.calls.includes("discard"), "half-done edits were thrown away before Tirion ran again");
+    const discarded = crew.log.events.find((event) => event.event === "discarded_partial_edits");
+    assert.equal(discarded?.result, DISCARDED_PARTIAL_EDITS);
+    assert.match(discarded?.detail ?? "", /half-edited\.ts/);
+    assert.equal(crew.log.events.find((event) => event.event === "resume")?.step, "fix");
     assert.equal(crew.agent.runs.length, 2);
     assert.equal(crew.github.calls.filter((call) => call.startsWith("create")).length, 1);
   });

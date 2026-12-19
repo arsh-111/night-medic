@@ -3,6 +3,7 @@ import type { GitHubApi } from "../clients/github.ts";
 import type { SonarApi } from "../clients/sonar.ts";
 import type { CodingAgent } from "../clients/tirion.ts";
 import type { AgentName, Logger } from "../log.ts";
+import type { RiskyRules } from "../rules.ts";
 import type { CheckpointStore } from "../state/checkpoints.ts";
 import type { CheckResult, IssueRecord, Ledger } from "../state/ledger.ts";
 import { retryDelayFor, type CircuitBreaker } from "./breaker.ts";
@@ -21,6 +22,8 @@ export interface CrewSettings {
   readonly gatePollMs: number;
   /** Wait before the 2nd, 3rd... attempt of the same issue. */
   readonly retryDelaysMs: readonly number[];
+  /** Rules that go straight to needs_human (config/rules.json). */
+  readonly riskyRules: RiskyRules;
 }
 
 /** Runs the target repository's own checks for one changed file. */

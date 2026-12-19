@@ -20,6 +20,13 @@ export interface Config {
   readonly tirionPassEnv: readonly string[];
   /** Optional: how long to wait for the SonarQube quality gate on a draft PR (default 60 minutes). */
   readonly gateTimeoutMinutes: number;
+  /** Optional: Discord webhook that gets the report's top line at the end of the night. A secret: never logged. */
+  readonly discordWebhookUrl?: string;
+  /** Optional: URL the runs/ folder is published under, for the link in the Discord post. */
+  readonly reportUrlBase?: string;
+  /** Optional: Python interpreter and ruff for the .py fallback checks (default `python`, `ruff`). */
+  readonly pythonBin: string;
+  readonly ruffBin: string;
 }
 
 export class ConfigError extends Error {
@@ -68,6 +75,9 @@ function bool(name: string, value: string): boolean {
   throw new ConfigError(`${name} must be true or false, got "${value}"`);
 }
 
+const optional = <K extends string>(key: K, value: string | undefined): { [P in K]?: string } =>
+  (value?.trim() ? { [key]: value.trim() } : {}) as { [P in K]?: string };
+
 export function loadConfig(env: Env): Config {
   const missing = REQUIRED.filter((key) => !env[key]?.trim());
   if (missing.length > 0) throw new ConfigError(`Missing settings in .env: ${missing.join(", ")} (see .env.example)`);
@@ -86,7 +96,11 @@ export function loadConfig(env: Env): Config {
     tirionBin: env.TIRION_BIN?.trim() || "tirion",
     tirionAccess: env.TIRION_ACCESS?.trim() || "auto",
     tirionPassEnv: (env.TIRION_PASS_ENV ?? "").split(",").map((name) => name.trim()).filter(Boolean),
-    gateTimeoutMinutes: env.GATE_TIMEOUT_MINUTES ? positiveInt("GATE_TIMEOUT_MINUTES", env.GATE_TIMEOUT_MINUTES) : 60
+    gateTimeoutMinutes: env.GATE_TIMEOUT_MINUTES ? positiveInt("GATE_TIMEOUT_MINUTES", env.GATE_TIMEOUT_MINUTES) : 60,
+    ...optional("discordWebhookUrl", env.DISCORD_WEBHOOK_URL),
+    ...optional("reportUrlBase", env.REPORT_URL_BASE),
+    pythonBin: env.PYTHON_BIN?.trim() || "python",
+    ruffBin: env.RUFF_BIN?.trim() || "ruff"
   };
 }
 

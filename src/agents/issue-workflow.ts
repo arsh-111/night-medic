@@ -74,17 +74,23 @@ export class IssueWorkflow {
     return new AgentWorkflowRunner({ runtime: this.#runtime, journal: false, onEvent: this.#ctx.checkpoints.saver(key, attempt) });
   }
 
-  /** Runs one attempt, resuming from the saved checkpoint when it belongs to the same attempt. */
+  /**
+   * Runs one attempt, resuming from the saved checkpoint when it belongs to the same attempt. A queued issue has not started
+   * this attempt, so it always starts fresh, even if an older checkpoint is still on disk.
+   */
   async #runAttempt(record: IssueRecord): Promise<AgentWorkflowRunOutput> {
     const saved = this.#ctx.checkpoints.load(record.key);
     const runner = this.#runner(record.key, record.attempt);
-    if (saved && saved.attempt === record.attempt && saved.checkpoint.phase !== "finished") {
+    if (record.stage !== "queued" && saved && saved.attempt === record.attempt && saved.checkpoint.phase !== "finished") {
+      const { checkpoint } = saved;
+      const step = checkpoint.nextNodeIds[0] ?? checkpoint.scheduledNodeIds.find((id) => !checkpoint.completedNodeIds.includes(id)) ?? "interrupted step";
       this.#ctx.log.write({
         agent: "crew",
         event: "resume",
         issueKey: record.key,
         stage: record.stage,
-        result: `from checkpoint ${saved.checkpoint.phase} at step ${saved.checkpoint.superstep}; next: ${saved.checkpoint.nextNodeIds.join(", ") || "re-run interrupted step"}`
+        step,
+        result: `from checkpoint ${checkpoint.phase} at superstep ${checkpoint.superstep}; next: ${step}`
       });
       return runner.resume(this.#workflow, { input: saved.checkpoint.state.input ?? { key: record.key, attempt: record.attempt } }, { checkpoint: saved.checkpoint });
     }

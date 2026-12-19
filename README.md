@@ -1,18 +1,18 @@
 # Night Medic
 
-An overnight crew of AI agents, built on [Omega](https://github.com/future-agi/omega), that fixes SonarQube issues in a target GitHub repository (JanVaani). Each fix becomes its own pull request. You review and merge them in the morning.
+An overnight crew of AI agents, built on [Omega](https://github.com/future-agi/omega), that fixes SonarQube issues in a target GitHub repository (JanVaani) and opens one pull request per fix. You review and merge them in the morning.
 
-It is built to run unattended for 6+ hours and to survive crashes. Progress is saved after every stage, so a restarted process carries on where the last one stopped. It never repeats finished work and never opens a second branch or PR for the same issue.
+It is built to run unattended for 6+ hours. Progress is saved after every stage, so a restarted process carries on where the last one stopped. It never repeats finished work and never opens a second branch or PR for the same issue.
 
-## What the agents do
+## Agents and hand-offs
 
-| Agent | Role |
-|---|---|
-| **Scout** | Every `CYCLE_MINUTES`, fetches open issues from SonarQube Cloud. It also re-checks issues whose PRs were merged and marks them `confirmed` once SonarQube shows them closed. |
-| **Triage** | Keeps INFO, MINOR and MAJOR issues that sit in one file. It skips issue keys already processed and queues at most `MAX_FIXES_PER_NIGHT` per night. |
-| **Fixer** | Checks out and pulls `BASE_BRANCH`, creates `night-medic/<issue-key>`, then runs Tirion headless with a 10-minute limit. |
-| **Gatekeeper** | Checks that the diff touches only the issue's file. Runs the target's `tsc --noEmit -p .`, plus `lint` and `test` if they exist. Then commits `fix(sonar): <rule> <message>`, pushes, and opens a PR labelled `night-shift`. With `SONAR_PR_ANALYSIS=true` it opens a draft and waits for the quality gate. It allows at most 2 retries, then marks the issue `needs_human`. It never pushes to `BASE_BRANCH`. |
-| **Reporter** | Writes `runs/morning-report-<night>.md` after every cycle, on shutdown, and on `npm run report`. |
+| Agent | Role | Hands off to |
+|---|---|---|
+| **Scout** | Every `CYCLE_MINUTES`, fetches open SonarQube issues. Also re-checks merged PRs and marks an issue `confirmed` once SonarQube shows it closed. | Triage |
+| **Triage** | Keeps INFO/MINOR/MAJOR issues in one file that were never seen before. Sends risky rules straight to a human. Queues the rest within the night limit. | Fixer (via the ledger) |
+| **Fixer** | Checks out and pulls `BASE_BRANCH`, creates `night-medic/<key>`, discards leftovers from an interrupted attempt, then runs Tirion headless (10 minute limit). | Gatekeeper |
+| **Gatekeeper** | Scope check (only the issue's file changed), the target's own checks (or a fallback), then commit, push and a PR labelled `night-shift`. With `SONAR_PR_ANALYSIS=true`: a draft PR, then waits for the quality gate. At most 2 retries. | Reporter |
+| **Reporter** | Writes `runs/morning-report-<night>.md` after every cycle, at shutdown and on `npm run report`. Optionally posts its top line to Discord. | you |
 
 ## Architecture
 
@@ -24,102 +24,151 @@ flowchart TD
 
   subgraph CW[Cycle workflow · Omega defineWorkflow]
     direction LR
-    CM[Scout: confirm merged] --> SC[Scout: fetch issues] --> TR[Triage: queue]
+    CM[Scout: confirm merged] --> SC[Scout: fetch issues] --> TR[Triage]
   end
 
+  TR -->|risky rule| NH[needs_human]
   TR --> L[(state/issues/&lt;key&gt;.json<br/>ledger)]
-  L --> IW
+  L --> G{night limit /<br/>circuit breaker}
+  G --> IW
 
   subgraph IW[Issue workflow per issue · checkpoint after every step]
     direction LR
     PB[Fixer: prepare branch] --> FX[Fixer: Tirion headless<br/>Omega SubagentSupervisor] --> CK[Gatekeeper: scope + checks] --> PU[Gatekeeper: commit, push, PR] --> AG[Gatekeeper: quality gate]
   end
 
-  IW -->|onEvent workflow.checkpointed| CP[(state/checkpoints/&lt;key&gt;.json)]
+  IW -->|workflow.checkpointed| CP[(state/checkpoints/&lt;key&gt;.json)]
   IW --> GH[GitHub REST + GraphQL]
   SC --> SQ[SonarQube Cloud API]
   CM --> SQ
-  L --> R[Reporter] --> MR[runs/morning-report-*.md]
+  L --> R[Reporter] --> MR[runs/morning-report-*.md] -.-> DC[Discord, optional]
   C --> LOG[runs/run-&lt;date&gt;.jsonl]
 ```
 
-### How it uses Omega (all from `@future-agi/omega-core`)
+## Omega features used
 
-- **Crash-safe workflow (cookbook 39):** Each issue attempt is a `defineWorkflow` of `toolStep`s run by `AgentWorkflowRunner`. The `onEvent` handler writes every `workflow.checkpointed` event to disk with a temp file and rename before the next step starts. On restart, `runner.resume(workflow, { input }, { checkpoint })` continues from the saved checkpoint.
-- **Scheduling (cookbook 41 and the "Schedule a nightly agent" guide):** An `OmegaDurableTaskSchedule` with `cadence: "interval"` is planned by `runDueOmegaDurableTaskSchedules`. The due cycle is stored as pending, and `lastRunAt` moves forward only after the cycle finishes. A cycle a crash interrupted therefore runs again. Omega does not run a clock of its own, so the crew checks every 30 seconds whether a cycle is due.
-- **Coding agent as a worker (cookbook 52):** Tirion runs through `createShellSubagentProfile` and a `LocalSandbox` with `inheritEnv: false`, so `SONAR_TOKEN` and `GITHUB_TOKEN` never reach it. Runs are recorded by a `SubagentSupervisor` backed by a `FileSubagentSessionStore` under a fixed `supervisorId`. At startup, `sweepStaleSessions()` marks runs left by a dead process as failed.
+All from `@future-agi/omega-core` 1.5.0.
 
-No LLM runs inside Night Medic itself. Every workflow step is a tool step, and Tirion does the coding with its own model settings.
+| Feature | Cookbook recipe | How Night Medic uses it |
+|---|---|---|
+| Crash-safe workflow checkpoints | [39 · crash-safe workflow](https://github.com/future-agi/omega/tree/main/examples/cookbook/39-crash-safe-workflow) | Each issue attempt is a `defineWorkflow` of `toolStep`s run by `AgentWorkflowRunner`. `onEvent` writes every `workflow.checkpointed` to disk (temp file, then rename) before the next step starts. A restart calls `runner.resume(workflow, { input }, { checkpoint })`. |
+| Schedule | [41 · nightly scheduled agent](https://github.com/future-agi/omega/tree/main/examples/cookbook/41-nightly-scheduled-agent) + the "Schedule a nightly agent" guide | An `OmegaDurableTaskSchedule` with `cadence: "interval"`, planned by `runDueOmegaDurableTaskSchedules`. `lastRunAt` moves forward only after a cycle finishes, so a cycle a crash cut short runs again. |
+| Subagent worker for Tirion | [52 · supervise CLI subagents](https://github.com/future-agi/omega/tree/main/examples/cookbook/52-supervise-cli-subagents) | `createShellSubagentProfile` + `LocalSandbox({ inheritEnv: false })` (tokens never reach Tirion), recorded by `SubagentSupervisor` in a `FileSubagentSessionStore` with a fixed `supervisorId`. `sweepStaleSessions()` runs at startup. |
 
-## State and crash recovery
+No LLM runs inside Night Medic itself: every workflow step is a tool step, and Tirion does the coding.
 
-Each issue moves through `queued → fixing → fixed → checking → pr_opened → confirmed | needs_human | failed`. Every change is checked against the allowed transitions and saved atomically to `state/issues/<key>.json`, with a history entry.
+## Stage machine
 
-| Killed during | On restart |
+```mermaid
+stateDiagram-v2
+  [*] --> queued
+  queued --> fixing
+  fixing --> fixed
+  fixed --> checking
+  checking --> pr_opened
+  pr_opened --> confirmed: merged, SonarQube shows closed
+  fixing --> queued: retry (30 s, then 2 min)
+  fixed --> queued: retry
+  checking --> queued: retry
+  queued --> needs_human
+  fixing --> needs_human
+  fixed --> needs_human
+  checking --> needs_human
+  pr_opened --> needs_human
+  fixing --> failed
+  checking --> failed
+  confirmed --> [*]
+  needs_human --> [*]
+  failed --> [*]
+```
+
+Every change is checked against the allowed transitions and saved atomically, with a history entry. Every step is also one JSON line in `runs/run-<date>.jsonl` (`ts`, `agent`, `issueKey`, `stage`, `event`, `result`, `durationMs`), plus `process_start`, `crash_recovery`, `resume`, `cycle_paused`, `night_limit` and `shutdown`. Token values and the Discord webhook are redacted from every line.
+
+### After a crash
+
+| Stopped during | On restart |
 |---|---|
-| Scout / Triage | The cycle is still pending and runs again. Fetching and triage have no side effects. |
-| Prepare branch | Re-run: checkout base, pull, and reset the local branch to base. A branch already on the remote is never overwritten; the issue becomes `needs_human`. |
-| Tirion (fixing) | A leftover `tirion.exe` for that issue is found by the `[night-medic:<key>]` marker in its command line and killed (`taskkill /T /F`). Half-done edits are discarded and Tirion runs again. |
-| Checks | Re-run on the same working tree. Checks only read files. |
-| Commit / push / PR | Each part checks first: an existing `fix(sonar):` commit is reused, a remote branch already at our commit is not pushed again, and an existing PR for the branch is reused rather than created twice. |
-| Quality gate wait | Polling resumes with the original deadline (`GATE_TIMEOUT_MINUTES`, default 60). |
-| Finished issues | Skipped. Triage never queues a key that has saved progress. |
+| Scout / Triage | The cycle is still pending and runs again (no side effects). |
+| Queued, never started | Worked normally. Not logged as interrupted; no attempt counted. |
+| Prepare branch | Runs again: checkout base, pull, reset the local branch. A branch already on the remote is never overwritten (needs_human). |
+| Tirion (fixing) | A leftover `tirion.exe` for the issue is killed. Uncommitted edits on the issue's branch are discarded (`git reset`, `git checkout -- .`, `git clean -fd`, inside the target repo only) and logged as "discarded partial edits from interrupted attempt". Tirion runs again. |
+| Checks | Run again (they only read files). |
+| Commit / push / PR | Each part checks first: an existing `fix(sonar):` commit, a remote branch at our commit and an existing PR are all reused, never duplicated. |
+| Quality gate wait | Polling resumes with the original deadline. |
 
-Every step is one JSON line in `runs/run-<date>.jsonl`: `ts`, `agent`, `issueKey`, `stage`, `event`, `result`, `durationMs`. The log also records `process_start`, `crash`, `crash_recovery`, `resume`, `restart` and `shutdown`. Token values are redacted from every line.
+## Safety rules
+
+- **Never pushes to or merges into `BASE_BRANCH`.** Git writes refuse any branch outside `night-medic/`, and pushes never force.
+- **Risky rules go to humans.** Rules listed in [`config/rules.json`](config/rules.json) go straight to needs_human with "security-sensitive, needs review" and are never fixed: every `pythonsecurity:`, `javasecurity:`, `jssecurity:`, `tssecurity:` and `docker:` rule, plus `python:S2068` and `typescript:S2068`. Edit the file to change the list.
+- **Scope check.** If the change touches any file other than the issue's file, it is discarded and the issue needs a human.
+- **No fix is called verified with 0 checks.** The Gatekeeper runs the package's own `tsc --noEmit -p .`, `lint` and `test`. When none applies, a `.py` file gets `python -m py_compile` (plus `ruff check` if ruff is installed). Any other file is marked **unverified** in the PR body and the morning report.
+- **Circuit breaker.** A failure in our own setup (session store, Tirion missing, sign-in, git, network, HTTP 401/403/5xx), or the same error on 3 issues in a row, pauses the cycle as "paused: infrastructure error". No attempts are spent and no issue is marked needs_human; the cycle runs again at the next scheduled time.
+- **Night limit.** `MAX_FIXES_PER_NIGHT` caps fixes *started* per night (12:00 to 12:00 local time). The count comes from saved history, so restarts don't reset it. When the limit is hit, the log says "night limit reached" and the remaining issues wait for the next night. Fixes already started may finish their retries.
+- **Backoff.** A failed attempt waits 30 s, then 2 min, before its retry; the crew works on other issues meanwhile.
+
+## A note on SonarQube's free plan
+
+The free SonarQube Cloud plan analyses only merged code on the main branch, not pull requests. So Night Medic runs the target's own checks **before** opening a PR, and SonarQube confirms the fix only **after** you merge: on the next cycle, Scout sees the merged PR and marks the issue `confirmed` once SonarQube reports it closed. Set `SONAR_PR_ANALYSIS=true` only on a plan with PR analysis. PRs then open as drafts and are marked ready (GitHub GraphQL `markPullRequestReadyForReview`) once their quality gate is OK.
 
 ## Setup on Windows
 
-1. Install **Node.js 22.18+**, **Git** and **Tirion**. Check that `tirion --version` works in PowerShell.
-2. Clone the target repo into a folder used **only** by Night Medic. It discards uncommitted changes on its own branches, and it refuses to start if the checkout has uncommitted work on another branch. Run `npm ci` in `frontend/` once, so checks don't need to install packages.
+1. Install **Node.js 22.18+**, **Git**, **Tirion**, and **Python** if the target has Python code (ruff is optional). Check that `tirion --version` works in PowerShell.
+2. Clone the target repo into a folder used **only** by Night Medic. It discards uncommitted changes on its own branches, and it refuses to start if the checkout has uncommitted work on another branch. Run `npm ci` in `frontend/` once.
 3. In this folder:
    ```powershell
    npm.cmd install
    Copy-Item .env.example .env
    notepad .env
    ```
-   If PowerShell blocks `npm` ("running scripts is disabled"), use `npm.cmd` as shown, or run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+   If PowerShell blocks `npm` ("running scripts is disabled"), use `npm.cmd` as shown.
 4. Fill in `.env`:
 
    | Key | Meaning |
    |---|---|
    | `SONAR_TOKEN` | SonarQube Cloud user token |
-   | `GITHUB_TOKEN` | Fine-grained token for the target repo: Contents read/write, Pull requests read/write, Issues read/write (for labels) |
+   | `GITHUB_TOKEN` | Fine-grained token for the target repo: Contents, Pull requests and Issues read/write |
    | `SONAR_PROJECT_KEY` | e.g. `myorg_JanVaani` |
    | `TARGET_REPO` | `owner/JanVaani` or its GitHub URL |
    | `TARGET_REPO_PATH` | Absolute path of the dedicated clone |
    | `BASE_BRANCH` | e.g. `main` |
-   | `SONAR_PR_ANALYSIS` | `true` if your Sonar plan analyses PRs, otherwise `false` |
+   | `SONAR_PR_ANALYSIS` | `true` only if your Sonar plan analyses PRs |
    | `MAX_FIXES_PER_NIGHT` | e.g. `10` |
    | `CYCLE_MINUTES` | e.g. `30` |
+   | `DISCORD_WEBHOOK_URL` | Optional: posts the report's top line at the end of the night and on `npm run report` |
 
-   Optional keys: `TIRION_BIN` (default `tirion`), `TIRION_ACCESS` (default `auto`), `TIRION_PASS_ENV` (comma-separated extra variables Tirion needs, such as a provider API key variable), and `GATE_TIMEOUT_MINUTES` (default 60).
-
-5. Create a `night-shift` label in the target repo. GitHub also creates it on first use.
+   Other optional keys: `REPORT_URL_BASE` (where `runs/` is published, for the Discord link), `TIRION_BIN`, `TIRION_ACCESS` (default `auto`), `TIRION_PASS_ENV` (extra variables Tirion needs), `GATE_TIMEOUT_MINUTES` (default 60), `PYTHON_BIN` (default `python`) and `RUFF_BIN` (default `ruff`).
 
 ## Running
 
 ```powershell
-npm.cmd run dry-run   # everything except push and PR; separate state in state/dry-run/
-npm.cmd run once      # one cycle, at most one issue, for real
-npm.cmd run start     # the overnight crew; Ctrl+C to stop
-npm.cmd run report    # write runs/morning-report-<night>.md now (add a date: npm.cmd run report -- 2026-12-19)
-npm.cmd test          # unit tests (no network; git, GitHub, Sonar and Tirion are faked)
+npm.cmd run dry-run                    # everything except push and PR; separate state in state/dry-run/
+npm.cmd run dry-run -- --max-issues 1  # the same, on exactly one issue
+npm.cmd run once                       # one cycle, at most one issue, for real
+npm.cmd run start                      # the overnight crew (with a watchdog); Ctrl+C to stop
+npm.cmd run report                     # write runs/morning-report-<night>.md now (add a date to pick a night)
+npm.cmd run requeue -- [--dry-run] [--limit N] [keys]  # put back issues an infrastructure error marked needs_human
+npm.cmd test                           # unit tests (git, GitHub, Sonar and Tirion are faked)
 npm.cmd run typecheck
 ```
 
-A "night" runs from 12:00 to 12:00 local time and is named after the evening it started.
+The morning report opens with one line: *"Good morning. While you slept: X fixed, Y PRs waiting for you, Z need a human, N crashes recovered."* Then come: what went wrong; PRs to review (checks run, verified or unverified); needs a human (with reasons); failures; crashes and resumes ("03:12 stopped, 03:13 resumed issue X at step fix"); SonarQube confirmations; total runtime and Tirion time per fix.
+
+The run logs and reports in `runs/` are committed with the repo; `.env`, `state/`, `node_modules/`, `vendor/` and `dist/` are not.
 
 ## The pull-the-plug test
 
-1. Run `npm.cmd run once`. Wait for the log to show `tirion_start` for an issue.
-2. Kill the process tree: in Task Manager, end **Node.js JavaScript Runtime**, or run `Stop-Process -Name node -Force`. You can also just pull the power.
+1. Run `npm.cmd run once` and wait for the log to show `tirion_start` for an issue.
+2. Kill the process tree: end **Node.js JavaScript Runtime** in Task Manager, or run `Stop-Process -Name node -Force`. You can also just pull the power.
 3. Run `npm.cmd run once` again.
-4. Check `runs/run-<date>.jsonl`. It should show a new `process_start`, then `crash_recovery` and `resume` for the same issue key. The leftover Tirion is stopped (`orphan_stopped`), and the issue finishes from the `fix` step: `prepare_branch` does not run again.
+4. In `runs/run-<date>.jsonl` you should see a new `process_start`, then `crash_recovery` and `resume` (with `"step":"fix"`) for that issue, `orphan_stopped` if Tirion was still alive, and `discarded_partial_edits` if it had already edited files. `prepare_branch` does not run again.
 5. On GitHub there is exactly **one** branch `night-medic/<key>` and at most **one** PR for it.
 6. Repeat the test while the PR is being opened (after the `push` log line). On restart the existing PR is reused (`existing PR #n reused`).
+7. `npm.cmd run report` shows the crash under "Crashes and resumes" and counts it in the top line.
 
-With `npm.cmd run start`, the watchdog restarts a crashed crew by itself after a short back-off and logs `restart`.
+With `npm.cmd run start`, the watchdog restarts a crashed crew by itself and logs `restart`.
 
-## A note on SonarQube's free plan
+## Lessons from the first runs
 
-The free SonarQube Cloud plan analyses only the main branch, meaning merged code, not pull requests. So Night Medic runs the target's own type check, lint and tests **before** opening a PR. SonarQube confirms the fix only **after** you merge: on the next cycle, Scout sees the merged PR, asks SonarQube about the issue, and marks it `confirmed` once it is closed. Set `SONAR_PR_ANALYSIS=true` only on a plan with PR analysis. Then PRs open as drafts and are marked ready (via GitHub GraphQL `markPullRequestReadyForReview`) once the PR's quality gate is OK.
+- **The subagent-session bug.** The first dry run marked 50 issues needs_human without Tirion ever running. We had started Tirion with an empty Omega `task`, because the prompt goes in `--prompt`. Omega saved that session record, then refused to load any record with an empty `task`, so every later start failed within about 20 ms. The fix: a one-line non-empty `task` plus `stdin: ""`. Before every cycle, Night Medic also checks that Omega can read the session store; if it can't, the file is backed up as `subagent-sessions.json.bak-<timestamp>` and a fresh store is started.
+- **The circuit breaker.** The same bug showed that a setup fault looked exactly like a bad fix: each issue burned its 3 attempts on it. Failures are now classified first. Our own setup errors, or the same error on 3 issues in a row, pause the cycle without spending attempts, and the pause shows in the log and the report. `npm run requeue` repairs issues an earlier infrastructure fault pushed to needs_human.
+- **Other lessons:** the night limit counted queued issues, not started ones, so a restart could keep working a large backlog (now: fixes started, from saved history). A Python fix "passed" with 0 checks (now: a compile/lint fallback, otherwise "unverified"). And issues that never started were logged as interrupted after a restart (now: only issues that were mid-work).

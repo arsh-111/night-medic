@@ -3,7 +3,11 @@ import { describe, it } from "node:test";
 import { nightIdFor } from "../time.ts";
 import { sonarIssue, testCrew } from "../test-support/fakes.ts";
 import { DEFAULT_RETRY_DELAYS_MS, InfrastructureError } from "./breaker.ts";
-import { Crew, PAUSED } from "./crew.ts";
+import { Crew, NIGHT_LIMIT_REACHED, PAUSED } from "./crew.ts";
+import { join } from "node:path";
+import type { AgentWorkflowStreamEvent } from "@future-agi/omega-core";
+import { Ledger } from "../state/ledger.ts";
+import { fixesStarted } from "../state/night.ts";
 import { confirmMergedFixes } from "./scout.ts";
 
 describe("crew cycle", () => {
@@ -120,6 +124,17 @@ describe("circuit breaker in the crew", () => {
     assert.equal(crew.log.events.filter((event) => event.event === "attempt_refunded").length, 2);
   });
 
+  it("pauses when a check tool cannot start (python missing) instead of spending attempts", async () => {
+    const crew = testCrew();
+    crew.sonar.issues = [sonarIssue({ key: "A", file: "backend/a.py", component: "proj:backend/a.py" })];
+    crew.checks.run = async () => {
+      throw Object.assign(new Error("spawn python ENOENT"), { code: "ENOENT" });
+    };
+    const result = await new Crew(crew.ctx).runCycle();
+    assert.match(result.paused ?? "", /ENOENT/);
+    assert.equal(crew.ctx.ledger.get("A").attempt, 1);
+  });
+
   it("does not pause for different errors on different issues", async () => {
     const crew = testCrew();
     crew.sonar.issues = three();
@@ -127,6 +142,103 @@ describe("circuit breaker in the crew", () => {
     crew.agent.touch = () => (n++ % 2 === 0 ? [] : ["frontend/src/app.ts", "other.ts"]);
     const result = await new Crew(crew.ctx).runCycle();
     assert.equal(result.paused, undefined);
+  });
+});
+
+const queuedEarlier = (crew: ReturnType<typeof testCrew>, keys: string[], rule = "typescript:S1854") => {
+  for (const key of keys) crew.ctx.ledger.create({ key, rule, message: "m", severity: "MAJOR", file: `frontend/src/${key}.ts` }, "2026-12-01");
+};
+
+describe("night limit", () => {
+  it("stops starting fixes at MAX_FIXES_PER_NIGHT, even for issues queued earlier, and logs it", async () => {
+    const crew = testCrew({ maxFixesPerNight: 1 });
+    queuedEarlier(crew, ["Q1", "Q2", "Q3"]);
+    await new Crew(crew.ctx).recoverUnfinished();
+    assert.deepEqual(crew.agent.runs, ["Q1"]);
+    const limit = crew.log.events.find((event) => event.event === "night_limit");
+    assert.equal(limit?.result, NIGHT_LIMIT_REACHED);
+    assert.match(limit?.detail ?? "", /1 of 1 fixes started tonight; 2 issue\(s\) wait/);
+    assert.equal(crew.ctx.ledger.get("Q2").stage, "queued");
+  });
+
+  it("keeps the count across a restart: a new process starts no more fixes and queues nothing new", async () => {
+    const crew = testCrew({ maxFixesPerNight: 1 });
+    queuedEarlier(crew, ["Q1", "Q2"]);
+    await new Crew(crew.ctx).recoverUnfinished();
+    crew.sonar.issues = [sonarIssue({ key: "NEW" })];
+    const restarted = new Crew({ ...crew.ctx, ledger: new Ledger(join(crew.dir, "issues")) });
+    await restarted.recoverUnfinished();
+    const cycle = await restarted.runCycle();
+    assert.deepEqual(crew.agent.runs, ["Q1"]);
+    assert.equal(cycle.queued, 0);
+    assert.equal(crew.ctx.ledger.find("NEW"), undefined);
+  });
+
+  it("lets an issue already started tonight finish its retries after the limit is reached", async () => {
+    const crew = testCrew({ maxFixesPerNight: 1 });
+    crew.sonar.issues = [sonarIssue({ key: "A" })];
+    crew.agent.result = "failed";
+    await new Crew(crew.ctx).runCycle();
+    assert.equal(crew.agent.runs.length, 3);
+    assert.equal(crew.ctx.ledger.get("A").stage, "needs_human");
+  });
+
+  it("counts each issue once, however many attempts it takes", () => {
+    const crew = testCrew();
+    queuedEarlier(crew, ["A"]);
+    crew.ctx.ledger.transition("A", "fixing", { agent: "fixer", result: "" });
+    crew.ctx.ledger.transition("A", "queued", { agent: "fixer", result: "retry", patch: { attempt: 2 } });
+    crew.ctx.ledger.transition("A", "fixing", { agent: "fixer", result: "" });
+    const tonight = nightIdFor(new Date());
+    assert.equal(fixesStarted(crew.ctx.ledger.list(), tonight), 1);
+    assert.equal(fixesStarted(crew.ctx.ledger.list(), "2000-01-01"), 0);
+  });
+});
+
+describe("risky rules", () => {
+  it("sends security-sensitive issues straight to a human without fixing, and without using the night limit", async () => {
+    const crew = testCrew({ maxFixesPerNight: 1 });
+    crew.sonar.issues = [sonarIssue({ key: "SEC", rule: "pythonsecurity:S2076" }), sonarIssue({ key: "PWD", rule: "python:S2068" }), sonarIssue({ key: "OK" })];
+    await new Crew(crew.ctx).runCycle();
+    for (const key of ["SEC", "PWD"]) {
+      const record = crew.ctx.ledger.get(key);
+      assert.equal(record.stage, "needs_human");
+      assert.equal(record.reason, "security-sensitive, needs review");
+    }
+    assert.deepEqual(crew.agent.runs, ["OK"]);
+  });
+
+  it("catches a risky issue that was queued before the rule was listed", async () => {
+    const crew = testCrew();
+    queuedEarlier(crew, ["D"], "docker:S6471");
+    await new Crew(crew.ctx).recoverUnfinished();
+    assert.equal(crew.ctx.ledger.get("D").stage, "needs_human");
+    assert.equal(crew.agent.runs.length, 0);
+  });
+});
+
+describe("crash recovery log", () => {
+  it("logs only issues that were mid-work as interrupted; a queued issue starts fresh with no attempt counted", async () => {
+    const crew = testCrew();
+    queuedEarlier(crew, ["MID", "WAITING"]);
+    crew.ctx.ledger.transition("MID", "fixing", { agent: "fixer", result: "started" });
+    // A stale checkpoint (for example from before a requeue) must not make the queued issue look resumed.
+    crew.ctx.checkpoints.saver("WAITING", 1)({
+      kind: "workflow.checkpointed",
+      timestamp: new Date().toISOString(),
+      workflowId: "night-medic-issue",
+      workflowRunId: "old",
+      traceId: "t",
+      checkpoint: { id: "c", phase: "failed", superstep: 1, createdAt: "", completedNodeIds: ["input"], scheduledNodeIds: ["prepare_branch"], matchedEdgeIds: [], nextNodeIds: [], state: { input: { key: "WAITING", attempt: 1 } } }
+    } as AgentWorkflowStreamEvent);
+    await new Crew(crew.ctx).recoverUnfinished();
+    const recovered = crew.log.events.filter((event) => event.event === "crash_recovery").map((event) => event.issueKey);
+    assert.deepEqual(recovered, ["MID"]);
+    assert.equal(crew.log.events.some((event) => event.event === "resume" && event.issueKey === "WAITING"), false);
+    const waiting = crew.ctx.ledger.get("WAITING");
+    assert.equal(waiting.stage, "pr_opened");
+    assert.equal(waiting.attempt, 1);
+    assert.equal(waiting.history.filter((entry) => entry.stage === "fixing").length, 1);
   });
 });
 

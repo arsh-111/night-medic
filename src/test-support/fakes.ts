@@ -8,6 +8,7 @@ import type { GitHubApi, NewPullRequest, PullRequest } from "../clients/github.t
 import type { QualityGateStatus, SonarApi, SonarIssue } from "../clients/sonar.ts";
 import type { CodingAgent, FixRequest, FixResult } from "../clients/tirion.ts";
 import type { LogEvent, LogInput, Logger } from "../log.ts";
+import { loadRiskyRules } from "../rules.ts";
 import { CheckpointStore } from "../state/checkpoints.ts";
 import type { CheckResult } from "../state/ledger.ts";
 import { Ledger } from "../state/ledger.ts";
@@ -159,7 +160,7 @@ export function testCrew(settings: Partial<CrewSettings> = {}, dir = tempDir()):
   const log = new MemoryLog();
   const clock = { ms: Date.now(), sleeps: [] as number[] };
   const ctx: CrewContext = {
-    settings: { repoPath: dir, baseBranch: "main", sonarProjectKey: "proj", sonarPrAnalysis: false, maxFixesPerNight: 5, gateTimeoutMinutes: 60, dryRun: false, maxAttempts: 3, gatePollMs: 0, retryDelaysMs: [0, 0], ...settings },
+    settings: { repoPath: dir, baseBranch: "main", sonarProjectKey: "proj", sonarPrAnalysis: false, maxFixesPerNight: 5, gateTimeoutMinutes: 60, dryRun: false, maxAttempts: 3, gatePollMs: 0, retryDelaysMs: [0, 0], riskyRules: loadRiskyRules(), ...settings },
     ledger: new Ledger(join(dir, "issues")),
     checkpoints: new CheckpointStore(join(dir, "checkpoints")),
     log,

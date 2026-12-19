@@ -11,11 +11,13 @@ import {
   type JsonObject
 } from "@future-agi/omega-core";
 import type { SonarIssue } from "../clients/sonar.ts";
+import { riskyReason } from "../rules.ts";
 import { isUnfinished, type IssueRecord } from "../state/ledger.ts";
+import { fixesStarted, usedTonight, wouldStartNewFix } from "../state/night.ts";
 import type { CycleSchedule } from "../state/schedule.ts";
 import { nightIdFor } from "../time.ts";
 import { CyclePausedError, classifyFailure } from "./breaker.ts";
-import { errorMessage, type CrewContext } from "./context.ts";
+import { errorMessage, needsHuman, type CrewContext } from "./context.ts";
 import { IssueWorkflow } from "./issue-workflow.ts";
 import { confirmMergedFixes, scoutOpenIssues } from "./scout.ts";
 import { triage } from "./triage.ts";
@@ -33,10 +35,14 @@ export interface CycleResult extends WorkResult {
   readonly queued: number;
 }
 
-/** How many fixes tonight's limit still allows: every issue queued this night counts, whatever became of it. */
-export function remainingTonight(ctx: CrewContext, nightId: string): number {
-  return ctx.settings.maxFixesPerNight - ctx.ledger.list().filter((record) => record.nightId === nightId).length;
-}
+export const NIGHT_LIMIT_REACHED = "night limit reached";
+
+/** Stages in which a process that stopped was in the middle of work on the issue. */
+const INTERRUPTIBLE_STAGES: readonly string[] = ["fixing", "fixed", "checking"];
+
+/** True when a stopped process left this issue mid-work: fixing, checking or publishing, or waiting on a quality gate. */
+export const wasInterrupted = (record: IssueRecord): boolean =>
+  INTERRUPTIBLE_STAGES.includes(record.stage) || (record.stage === "pr_opened" && record.gate === "pending");
 
 /**
  * The crew. Each cycle is an Omega workflow of three tool steps (Scout re-checks merged PRs, Scout fetches open issues, Triage
@@ -97,12 +103,16 @@ export class Crew {
   #triage(issues: readonly SonarIssue[]): string[] {
     const nightId = nightIdFor(this.#ctx.now());
     const processedKeys = new Set(this.#ctx.ledger.list().map((record) => record.key));
-    const remaining = Math.min(remainingTonight(this.#ctx, nightId), this.#cycleLimit);
-    const result = triage({ issues, processedKeys, remainingTonight: remaining });
-    for (const issue of result.queued) {
+    const remaining = Math.min(this.#ctx.settings.maxFixesPerNight - usedTonight(this.#ctx.ledger.list(), nightId), this.#cycleLimit);
+    const policy = this.#ctx.settings.riskyRules;
+    const result = triage({ issues, processedKeys, remainingTonight: Math.max(0, remaining), riskyReason: (rule) => riskyReason(rule, policy) });
+    const record = (issue: SonarIssue) =>
       this.#ctx.ledger.create({ key: issue.key, rule: issue.rule, message: issue.message, severity: issue.severity, file: issue.file ?? "", ...(issue.line !== undefined ? { line: issue.line } : {}) }, nightId);
+    for (const issue of result.queued) {
+      record(issue);
       this.#ctx.log.write({ agent: "triage", event: "stage", issueKey: issue.key, stage: "queued", result: `${issue.severity} ${issue.rule}` });
     }
+    for (const { issue, reason } of result.needsHuman) needsHuman(this.#ctx, record(issue), "triage", reason);
     const counts = result.skipped.reduce<Record<string, number>>((acc, skip) => ({ ...acc, [skip.reason]: (acc[skip.reason] ?? 0) + 1 }), {});
     this.#ctx.log.write({ agent: "triage", event: "triage", result: `queued ${result.queued.length}; skipped ${JSON.stringify(counts)}` });
     return result.queued.map((issue) => issue.key);
@@ -113,12 +123,17 @@ export class Crew {
     return this.#ctx.ledger.list().filter(isUnfinished).map((record) => record.key);
   }
 
-  /** Startup: logs each issue a dead process left mid-stage and works it to the end before anything new. */
+  /**
+   * Startup: works the issues a stopped process left unfinished before anything new. Only those that were mid-work
+   * (fixing, checking, publishing) are logged as interrupted; queued issues that never started are simply worked.
+   */
   async recoverUnfinished(limit = Number.POSITIVE_INFINITY): Promise<WorkResult> {
     const keys = this.unfinished().slice(0, limit);
     for (const key of keys) {
       const record = this.#ctx.ledger.get(key);
-      this.#ctx.log.write({ agent: "crew", event: "crash_recovery", issueKey: key, stage: record.stage, result: `attempt ${record.attempt} was interrupted` });
+      if (wasInterrupted(record)) {
+        this.#ctx.log.write({ agent: "crew", event: "crash_recovery", issueKey: key, stage: record.stage, result: `attempt ${record.attempt} was interrupted while ${record.stage}` });
+      }
     }
     if (keys.length === 0) return { processed: 0 };
     this.#ctx.breaker.reset();
@@ -148,7 +163,7 @@ export class Crew {
     const runs = new Map<string, number>();
     const maxRuns = this.#ctx.settings.maxAttempts + 2;
     while (pending.size > 0 && !this.#signal?.aborted) {
-      const records = [...pending].map((key) => this.#ctx.ledger.get(key)).filter((record) => isUnfinished(record) || !pending.delete(record.key));
+      const records = this.#admit(pending);
       if (records.length === 0) break;
       const now = this.#ctx.now().getTime();
       const notBefore = (record: IssueRecord) => (record.retryNotBefore ? Date.parse(record.retryNotBefore) : 0);
@@ -173,6 +188,30 @@ export class Crew {
       if ((runs.get(next.key) ?? 0) >= maxRuns) pending.delete(next.key);
     }
     return { processed: runs.size };
+  }
+
+  /**
+   * The pending issues that may be worked now. Drops finished ones, sends risky rules to a human, and enforces
+   * MAX_FIXES_PER_NIGHT on fixes started tonight (counted from saved history, so restarts do not reset it): once it is
+   * reached, queued issues that have not started tonight wait for the next night. Issues already started go on.
+   */
+  #admit(pending: Set<string>): IssueRecord[] {
+    const nightId = nightIdFor(this.#ctx.now());
+    for (const key of [...pending]) {
+      const record = this.#ctx.ledger.get(key);
+      const risky = record.stage === "queued" ? riskyReason(record.rule, this.#ctx.settings.riskyRules) : undefined;
+      if (risky !== undefined) needsHuman(this.#ctx, record, "crew", risky);
+      if (risky !== undefined || !isUnfinished(record)) pending.delete(key);
+    }
+    const started = fixesStarted(this.#ctx.ledger.list(), nightId);
+    if (started >= this.#ctx.settings.maxFixesPerNight) {
+      const waiting = [...pending].filter((key) => wouldStartNewFix(this.#ctx.ledger.get(key), nightId));
+      if (waiting.length > 0) {
+        this.#ctx.log.write({ agent: "crew", event: "night_limit", result: NIGHT_LIMIT_REACHED, detail: `${started} of ${this.#ctx.settings.maxFixesPerNight} fixes started tonight; ${waiting.length} issue(s) wait for the next night` });
+        for (const key of waiting) pending.delete(key);
+      }
+    }
+    return [...pending].map((key) => this.#ctx.ledger.get(key));
   }
 
   /** One cycle: confirm merged fixes, fetch, triage, then work the queue (at most `maxIssues`). */

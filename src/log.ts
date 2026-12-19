@@ -12,6 +12,8 @@ export interface LogEvent {
   readonly result?: string;
   readonly issueKey?: string;
   readonly stage?: string;
+  /** Workflow step, on resume events (for example `fix`). */
+  readonly step?: string;
   readonly durationMs?: number;
   readonly detail?: string;
 }

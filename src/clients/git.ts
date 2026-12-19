@@ -97,7 +97,9 @@ export class GitClient implements GitApi {
 
   async discardChanges(): Promise<void> {
     this.#assertWorkBranch(await this.currentBranch());
-    await this.#git(["reset", "--hard", "HEAD"]);
+    // Unstage first, so `checkout -- .` also restores files Tirion staged; then drop untracked files. All inside the target repo.
+    await this.#git(["reset", "-q"]);
+    await this.#git(["checkout", "--", "."]);
     await this.#git(["clean", "-fd"]);
   }
 

@@ -49,13 +49,26 @@ export async function prepareBranch(ctx: CrewContext, key: string, attempt: numb
   return outcome(record);
 }
 
+export const DISCARDED_PARTIAL_EDITS = "discarded partial edits from interrupted attempt";
+
+/**
+ * Before Tirion runs again on the issue's own branch, throws away what an interrupted attempt left uncommitted (tracked and
+ * untracked, inside the target repo only), and logs it when there was anything.
+ */
+async function discardPartialEdits(ctx: CrewContext, record: IssueRecord): Promise<void> {
+  if ((await ctx.git.currentBranch()) !== record.branch) await ctx.git.checkout(record.branch);
+  const leftover = await ctx.git.changedFiles();
+  if (leftover.length === 0) return;
+  await ctx.git.discardChanges();
+  ctx.log.write({ agent: "fixer", event: "discarded_partial_edits", issueKey: record.key, stage: record.stage, result: DISCARDED_PARTIAL_EDITS, detail: leftover.slice(0, 10).join(", ") });
+}
+
 /** Fixer, step 2: run Tirion headless on the issue (10 minute limit). A rerun after a crash starts from a clean branch. */
 export async function runFix(ctx: CrewContext, key: string, attempt: number): Promise<StepOutcome> {
   let record = ctx.ledger.get(key);
   if (!shouldRun(record, attempt, ["fixing"])) return outcome(record, true);
   await recoverWorkTree(ctx, record);
-  await ctx.git.checkout(record.branch);
-  await ctx.git.discardChanges();
+  await discardPartialEdits(ctx, record);
   ctx.log.write({ agent: "fixer", event: "tirion_start", issueKey: key, stage: "fixing", result: `attempt ${attempt}` });
   const result = await ctx.codingAgent.fix({ key, rule: record.rule, message: record.message, file: record.file, ...(record.line !== undefined ? { line: record.line } : {}) });
   ctx.log.write({ agent: "fixer", event: "tirion_finish", issueKey: key, stage: "fixing", result: `${result.status} (exit ${result.exitCode})`, durationMs: result.durationMs });

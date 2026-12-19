@@ -1,0 +1,1010 @@
+{"ts":"2026-12-19T11:41:21.581Z","agent":"crew","event":"process_start","result":"dry-run","detail":"pid 26408"}
+{"ts":"2026-12-19T11:41:22.935Z","agent":"scout","event":"fetch_issues","result":"63 open","durationMs":900}
+{"ts":"2026-12-19T11:41:22.941Z","agent":"triage","event":"stage","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"queued","result":"MAJOR python:S5850"}
+{"ts":"2026-12-19T11:41:22.943Z","agent":"triage","event":"stage","issueKey":"AaKMxUQ9CHlC6LN3gc-t","stage":"queued","result":"MAJOR typescript:S8786"}
+{"ts":"2026-12-19T11:41:22.946Z","agent":"triage","event":"stage","issueKey":"AaKMxUQ9CHlC6LN3gc-u","stage":"queued","result":"MAJOR typescript:S8786"}
+{"ts":"2026-12-19T11:41:22.947Z","agent":"triage","event":"stage","issueKey":"AaKMxURCCHlC6LN3gc-y","stage":"queued","result":"MAJOR typescript:S8786"}
+{"ts":"2026-12-19T11:41:22.949Z","agent":"triage","event":"stage","issueKey":"AaKMxUQbCHlC6LN3gc-c","stage":"queued","result":"MAJOR typescript:S9011"}
+{"ts":"2026-12-19T11:41:22.950Z","agent":"triage","event":"stage","issueKey":"AaKMxURACHlC6LN3gc-v","stage":"queued","result":"MAJOR typescript:S6671"}
+{"ts":"2026-12-19T11:41:22.952Z","agent":"triage","event":"stage","issueKey":"AaKMxUPrCHlC6LN3gc-O","stage":"queued","result":"MAJOR python:S8786"}
+{"ts":"2026-12-19T11:41:22.953Z","agent":"triage","event":"stage","issueKey":"AaKMxUNFCHlC6LN3gc9z","stage":"queued","result":"MINOR python:S5332"}
+{"ts":"2026-12-19T11:41:22.955Z","agent":"triage","event":"stage","issueKey":"AaKMxUPlCHlC6LN3gc-L","stage":"queued","result":"MAJOR python:S8786"}
+{"ts":"2026-12-19T11:41:22.956Z","agent":"triage","event":"stage","issueKey":"AaKMxUQjCHlC6LN3gc-h","stage":"queued","result":"MINOR typescript:S5332"}
+{"ts":"2026-12-19T11:41:22.957Z","agent":"triage","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc95","stage":"queued","result":"MAJOR python:S8786"}
+{"ts":"2026-12-19T11:41:22.963Z","agent":"triage","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc96","stage":"queued","result":"MAJOR python:S8786"}
+{"ts":"2026-12-19T11:41:22.964Z","agent":"triage","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc97","stage":"queued","result":"MAJOR python:S8786"}
+{"ts":"2026-12-19T11:41:22.966Z","agent":"triage","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc98","stage":"queued","result":"MAJOR python:S8786"}
+{"ts":"2026-12-19T11:41:22.968Z","agent":"triage","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc99","stage":"queued","result":"MAJOR python:S8786"}
+{"ts":"2026-12-19T11:41:22.969Z","agent":"triage","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc9-","stage":"queued","result":"MAJOR python:S5850"}
+{"ts":"2026-12-19T11:41:22.971Z","agent":"triage","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc9_","stage":"queued","result":"MAJOR python:S8786"}
+{"ts":"2026-12-19T11:41:22.972Z","agent":"triage","event":"stage","issueKey":"AaKMxUPlCHlC6LN3gc-M","stage":"queued","result":"MAJOR python:S8786"}
+{"ts":"2026-12-19T11:41:22.974Z","agent":"triage","event":"stage","issueKey":"AaKMxUPlCHlC6LN3gc-N","stage":"queued","result":"MAJOR python:S8786"}
+{"ts":"2026-12-19T11:41:22.977Z","agent":"triage","event":"stage","issueKey":"AaKMxUQ0CHlC6LN3gc-n","stage":"queued","result":"MINOR shell:S5332"}
+{"ts":"2026-12-19T11:41:22.978Z","agent":"triage","event":"stage","issueKey":"AaKMxUQRCHlC6LN3gc-U","stage":"queued","result":"MINOR typescript:S7773"}
+{"ts":"2026-12-19T11:41:22.980Z","agent":"triage","event":"stage","issueKey":"AaKMxUQbCHlC6LN3gc-b","stage":"queued","result":"MAJOR typescript:S9011"}
+{"ts":"2026-12-19T11:41:22.982Z","agent":"triage","event":"stage","issueKey":"AaKMxUQhCHlC6LN3gc-d","stage":"queued","result":"MAJOR typescript:S9011"}
+{"ts":"2026-12-19T11:41:22.984Z","agent":"triage","event":"stage","issueKey":"AaKMxUQhCHlC6LN3gc-e","stage":"queued","result":"MAJOR typescript:S8786"}
+{"ts":"2026-12-19T11:41:22.986Z","agent":"triage","event":"stage","issueKey":"AaKMxUQhCHlC6LN3gc-f","stage":"queued","result":"MAJOR typescript:S9011"}
+{"ts":"2026-12-19T11:41:22.987Z","agent":"triage","event":"stage","issueKey":"AaKMxUQhCHlC6LN3gc-g","stage":"queued","result":"MAJOR typescript:S9011"}
+{"ts":"2026-12-19T11:41:22.989Z","agent":"triage","event":"stage","issueKey":"AaKMxUQoCHlC6LN3gc-j","stage":"queued","result":"MAJOR typescript:S9011"}
+{"ts":"2026-12-19T11:41:22.991Z","agent":"triage","event":"stage","issueKey":"AaKMxUQTCHlC6LN3gc-V","stage":"queued","result":"MAJOR typescript:S8786"}
+{"ts":"2026-12-19T11:41:22.992Z","agent":"triage","event":"stage","issueKey":"AaKMxUQ2CHlC6LN3gc-p","stage":"queued","result":"MAJOR javascript:S9383"}
+{"ts":"2026-12-19T11:41:22.996Z","agent":"triage","event":"stage","issueKey":"AaKMxUQ2CHlC6LN3gc-q","stage":"queued","result":"MAJOR javascript:S9383"}
+{"ts":"2026-12-19T11:41:22.998Z","agent":"triage","event":"stage","issueKey":"AaKMxUQrCHlC6LN3gc-l","stage":"queued","result":"MAJOR typescript:S9011"}
+{"ts":"2026-12-19T11:41:23.000Z","agent":"triage","event":"stage","issueKey":"AaKMxUQnCHlC6LN3gc-i","stage":"queued","result":"MAJOR typescript:S9011"}
+{"ts":"2026-12-19T11:41:23.002Z","agent":"triage","event":"stage","issueKey":"AaKMxUQNCHlC6LN3gc-Q","stage":"queued","result":"MINOR docker:S6471"}
+{"ts":"2026-12-19T11:41:23.004Z","agent":"triage","event":"stage","issueKey":"AaKMxUQNCHlC6LN3gc-R","stage":"queued","result":"MAJOR docker:S8541"}
+{"ts":"2026-12-19T11:41:23.006Z","agent":"triage","event":"stage","issueKey":"AaKMxUQNCHlC6LN3gc-S","stage":"queued","result":"MAJOR docker:S8544"}
+{"ts":"2026-12-19T11:41:23.007Z","agent":"triage","event":"stage","issueKey":"AaKMxUPhCHlC6LN3gc-J","stage":"queued","result":"MAJOR python:S2068"}
+{"ts":"2026-12-19T11:41:23.009Z","agent":"triage","event":"stage","issueKey":"AaKMxUPiCHlC6LN3gc-K","stage":"queued","result":"MAJOR python:S2068"}
+{"ts":"2026-12-19T11:41:23.012Z","agent":"triage","event":"stage","issueKey":"AaKMxUPDCHlC6LN3gc93","stage":"queued","result":"MAJOR pythonsecurity:S8707"}
+{"ts":"2026-12-19T11:41:23.014Z","agent":"triage","event":"stage","issueKey":"AaKMxUPDCHlC6LN3gc92","stage":"queued","result":"MAJOR pythonsecurity:S8707"}
+{"ts":"2026-12-19T11:41:23.019Z","agent":"triage","event":"stage","issueKey":"AaKMxUPDCHlC6LN3gc94","stage":"queued","result":"MAJOR pythonsecurity:S8707"}
+{"ts":"2026-12-19T11:41:23.021Z","agent":"triage","event":"stage","issueKey":"AaKMxUPMCHlC6LN3gc-A","stage":"queued","result":"MAJOR python:S8786"}
+{"ts":"2026-12-19T11:41:23.022Z","agent":"triage","event":"stage","issueKey":"AaKMxUPMCHlC6LN3gc-B","stage":"queued","result":"MAJOR python:S8786"}
+{"ts":"2026-12-19T11:41:23.025Z","agent":"triage","event":"stage","issueKey":"AaKMxUPMCHlC6LN3gc-C","stage":"queued","result":"MAJOR python:S8786"}
+{"ts":"2026-12-19T11:41:23.029Z","agent":"triage","event":"stage","issueKey":"AaKMxUPMCHlC6LN3gc-E","stage":"queued","result":"MAJOR pythonsecurity:S8707"}
+{"ts":"2026-12-19T11:41:23.031Z","agent":"triage","event":"stage","issueKey":"AaKMxUPBCHlC6LN3gc90","stage":"queued","result":"MAJOR python:S8786"}
+{"ts":"2026-12-19T11:41:23.037Z","agent":"triage","event":"stage","issueKey":"AaKMxUQ3CHlC6LN3gc-r","stage":"queued","result":"MAJOR docker:S6505"}
+{"ts":"2026-12-19T11:41:23.040Z","agent":"triage","event":"stage","issueKey":"AaKMxUQ3CHlC6LN3gc-s","stage":"queued","result":"MINOR docker:S6471"}
+{"ts":"2026-12-19T11:41:23.043Z","agent":"triage","event":"stage","issueKey":"AaKMxUQrCHlC6LN3gc-k","stage":"queued","result":"MAJOR typescript:S9379"}
+{"ts":"2026-12-19T11:41:23.046Z","agent":"triage","event":"stage","issueKey":"AaKMxUQWCHlC6LN3gc-Z","stage":"queued","result":"MAJOR typescript:S6671"}
+{"ts":"2026-12-19T11:41:23.048Z","agent":"triage","event":"stage","issueKey":"AaKMxUQWCHlC6LN3gc-a","stage":"queued","result":"MAJOR typescript:S6671"}
+{"ts":"2026-12-19T11:41:23.049Z","agent":"triage","event":"triage","result":"queued 50; skipped {\"not_single_file\":5,\"severity\":8}"}
+{"ts":"2026-12-19T11:41:23.080Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:41:29.152Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"fixing","result":"branch created","durationMs":6074}
+{"ts":"2026-12-19T11:41:30.734Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:42:52.690Z","agent":"crew","event":"retry","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":89616}
+{"ts":"2026-12-19T11:42:52.692Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":89621}
+{"ts":"2026-12-19T11:42:52.702Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:42:58.780Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"fixing","result":"local branch reset to base","durationMs":6080}
+{"ts":"2026-12-19T11:43:00.641Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:43:00.669Z","agent":"crew","event":"retry","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":7973}
+{"ts":"2026-12-19T11:43:00.670Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":7977}
+{"ts":"2026-12-19T11:43:00.678Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:43:06.208Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"fixing","result":"local branch reset to base","durationMs":5531}
+{"ts":"2026-12-19T11:43:08.086Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:43:08.104Z","agent":"crew","event":"stage","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":7432}
+{"ts":"2026-12-19T11:43:08.104Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":7434}
+{"ts":"2026-12-19T11:43:08.313Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQ9CHlC6LN3gc-t","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:43:13.576Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQ9CHlC6LN3gc-t","stage":"fixing","result":"branch created","durationMs":5263}
+{"ts":"2026-12-19T11:43:15.458Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQ9CHlC6LN3gc-t","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:43:15.480Z","agent":"crew","event":"retry","issueKey":"AaKMxUQ9CHlC6LN3gc-t","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":7167}
+{"ts":"2026-12-19T11:43:15.481Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQ9CHlC6LN3gc-t","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":7170}
+{"ts":"2026-12-19T11:43:15.485Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQ9CHlC6LN3gc-t","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:43:20.667Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQ9CHlC6LN3gc-t","stage":"fixing","result":"local branch reset to base","durationMs":5183}
+{"ts":"2026-12-19T11:43:22.656Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQ9CHlC6LN3gc-t","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:43:22.681Z","agent":"crew","event":"retry","issueKey":"AaKMxUQ9CHlC6LN3gc-t","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":7198}
+{"ts":"2026-12-19T11:43:22.682Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQ9CHlC6LN3gc-t","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":7201}
+{"ts":"2026-12-19T11:43:22.687Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQ9CHlC6LN3gc-t","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:43:28.495Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQ9CHlC6LN3gc-t","stage":"fixing","result":"local branch reset to base","durationMs":5809}
+{"ts":"2026-12-19T11:43:31.362Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQ9CHlC6LN3gc-t","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:43:31.389Z","agent":"crew","event":"stage","issueKey":"AaKMxUQ9CHlC6LN3gc-t","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":8705}
+{"ts":"2026-12-19T11:43:31.390Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQ9CHlC6LN3gc-t","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":8708}
+{"ts":"2026-12-19T11:43:31.724Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQ9CHlC6LN3gc-u","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:43:37.787Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQ9CHlC6LN3gc-u","stage":"fixing","result":"branch created","durationMs":6064}
+{"ts":"2026-12-19T11:43:39.704Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQ9CHlC6LN3gc-u","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:43:39.732Z","agent":"crew","event":"retry","issueKey":"AaKMxUQ9CHlC6LN3gc-u","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":8011}
+{"ts":"2026-12-19T11:43:39.733Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQ9CHlC6LN3gc-u","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":8014}
+{"ts":"2026-12-19T11:43:39.737Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQ9CHlC6LN3gc-u","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:43:45.020Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQ9CHlC6LN3gc-u","stage":"fixing","result":"local branch reset to base","durationMs":5283}
+{"ts":"2026-12-19T11:43:46.567Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQ9CHlC6LN3gc-u","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:43:46.600Z","agent":"crew","event":"retry","issueKey":"AaKMxUQ9CHlC6LN3gc-u","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6864}
+{"ts":"2026-12-19T11:43:46.602Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQ9CHlC6LN3gc-u","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6868}
+{"ts":"2026-12-19T11:43:46.610Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQ9CHlC6LN3gc-u","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:43:51.240Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQ9CHlC6LN3gc-u","stage":"fixing","result":"local branch reset to base","durationMs":4631}
+{"ts":"2026-12-19T11:43:52.710Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQ9CHlC6LN3gc-u","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:43:52.724Z","agent":"crew","event":"stage","issueKey":"AaKMxUQ9CHlC6LN3gc-u","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":6121}
+{"ts":"2026-12-19T11:43:52.725Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQ9CHlC6LN3gc-u","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6123}
+{"ts":"2026-12-19T11:43:52.894Z","agent":"fixer","event":"stage","issueKey":"AaKMxURCCHlC6LN3gc-y","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:43:57.790Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxURCCHlC6LN3gc-y","stage":"fixing","result":"branch created","durationMs":4899}
+{"ts":"2026-12-19T11:43:59.171Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxURCCHlC6LN3gc-y","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:43:59.192Z","agent":"crew","event":"retry","issueKey":"AaKMxURCCHlC6LN3gc-y","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6302}
+{"ts":"2026-12-19T11:43:59.193Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxURCCHlC6LN3gc-y","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6304}
+{"ts":"2026-12-19T11:43:59.200Z","agent":"fixer","event":"stage","issueKey":"AaKMxURCCHlC6LN3gc-y","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:44:03.789Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxURCCHlC6LN3gc-y","stage":"fixing","result":"local branch reset to base","durationMs":4590}
+{"ts":"2026-12-19T11:44:05.201Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxURCCHlC6LN3gc-y","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:44:05.215Z","agent":"crew","event":"retry","issueKey":"AaKMxURCCHlC6LN3gc-y","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6021}
+{"ts":"2026-12-19T11:44:05.216Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxURCCHlC6LN3gc-y","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6022}
+{"ts":"2026-12-19T11:44:05.221Z","agent":"fixer","event":"stage","issueKey":"AaKMxURCCHlC6LN3gc-y","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:44:09.921Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxURCCHlC6LN3gc-y","stage":"fixing","result":"local branch reset to base","durationMs":4701}
+{"ts":"2026-12-19T11:44:11.303Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxURCCHlC6LN3gc-y","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:44:11.319Z","agent":"crew","event":"stage","issueKey":"AaKMxURCCHlC6LN3gc-y","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":6102}
+{"ts":"2026-12-19T11:44:11.319Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxURCCHlC6LN3gc-y","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6103}
+{"ts":"2026-12-19T11:44:11.476Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQbCHlC6LN3gc-c","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:44:16.099Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQbCHlC6LN3gc-c","stage":"fixing","result":"branch created","durationMs":4624}
+{"ts":"2026-12-19T11:44:17.671Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQbCHlC6LN3gc-c","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:44:17.699Z","agent":"crew","event":"retry","issueKey":"AaKMxUQbCHlC6LN3gc-c","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6224}
+{"ts":"2026-12-19T11:44:17.700Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQbCHlC6LN3gc-c","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6226}
+{"ts":"2026-12-19T11:44:17.706Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQbCHlC6LN3gc-c","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:44:22.325Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQbCHlC6LN3gc-c","stage":"fixing","result":"local branch reset to base","durationMs":4620}
+{"ts":"2026-12-19T11:44:23.770Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQbCHlC6LN3gc-c","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:44:23.796Z","agent":"crew","event":"retry","issueKey":"AaKMxUQbCHlC6LN3gc-c","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6094}
+{"ts":"2026-12-19T11:44:23.797Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQbCHlC6LN3gc-c","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6096}
+{"ts":"2026-12-19T11:44:23.804Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQbCHlC6LN3gc-c","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:44:28.342Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQbCHlC6LN3gc-c","stage":"fixing","result":"local branch reset to base","durationMs":4539}
+{"ts":"2026-12-19T11:44:29.809Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQbCHlC6LN3gc-c","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:44:29.829Z","agent":"crew","event":"stage","issueKey":"AaKMxUQbCHlC6LN3gc-c","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":6030}
+{"ts":"2026-12-19T11:44:29.830Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQbCHlC6LN3gc-c","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6032}
+{"ts":"2026-12-19T11:44:30.083Z","agent":"fixer","event":"stage","issueKey":"AaKMxURACHlC6LN3gc-v","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:44:34.536Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxURACHlC6LN3gc-v","stage":"fixing","result":"branch created","durationMs":4454}
+{"ts":"2026-12-19T11:44:35.991Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxURACHlC6LN3gc-v","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:44:36.010Z","agent":"crew","event":"retry","issueKey":"AaKMxURACHlC6LN3gc-v","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5930}
+{"ts":"2026-12-19T11:44:36.010Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxURACHlC6LN3gc-v","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5931}
+{"ts":"2026-12-19T11:44:36.015Z","agent":"fixer","event":"stage","issueKey":"AaKMxURACHlC6LN3gc-v","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:44:40.964Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxURACHlC6LN3gc-v","stage":"fixing","result":"local branch reset to base","durationMs":4950}
+{"ts":"2026-12-19T11:44:42.457Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxURACHlC6LN3gc-v","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:44:42.473Z","agent":"crew","event":"retry","issueKey":"AaKMxURACHlC6LN3gc-v","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6460}
+{"ts":"2026-12-19T11:44:42.473Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxURACHlC6LN3gc-v","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6461}
+{"ts":"2026-12-19T11:44:42.480Z","agent":"fixer","event":"stage","issueKey":"AaKMxURACHlC6LN3gc-v","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:44:47.147Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxURACHlC6LN3gc-v","stage":"fixing","result":"local branch reset to base","durationMs":4668}
+{"ts":"2026-12-19T11:44:48.650Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxURACHlC6LN3gc-v","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:44:48.664Z","agent":"crew","event":"stage","issueKey":"AaKMxURACHlC6LN3gc-v","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":6189}
+{"ts":"2026-12-19T11:44:48.665Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxURACHlC6LN3gc-v","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6191}
+{"ts":"2026-12-19T11:44:48.817Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPrCHlC6LN3gc-O","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:44:53.377Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPrCHlC6LN3gc-O","stage":"fixing","result":"branch created","durationMs":4560}
+{"ts":"2026-12-19T11:44:54.954Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPrCHlC6LN3gc-O","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:44:54.975Z","agent":"crew","event":"retry","issueKey":"AaKMxUPrCHlC6LN3gc-O","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6157}
+{"ts":"2026-12-19T11:44:54.976Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPrCHlC6LN3gc-O","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6161}
+{"ts":"2026-12-19T11:44:54.982Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPrCHlC6LN3gc-O","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:44:59.668Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPrCHlC6LN3gc-O","stage":"fixing","result":"local branch reset to base","durationMs":4687}
+{"ts":"2026-12-19T11:45:01.146Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPrCHlC6LN3gc-O","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:45:01.162Z","agent":"crew","event":"retry","issueKey":"AaKMxUPrCHlC6LN3gc-O","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6185}
+{"ts":"2026-12-19T11:45:01.162Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPrCHlC6LN3gc-O","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6186}
+{"ts":"2026-12-19T11:45:01.168Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPrCHlC6LN3gc-O","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:45:05.621Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPrCHlC6LN3gc-O","stage":"fixing","result":"local branch reset to base","durationMs":4454}
+{"ts":"2026-12-19T11:45:07.106Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPrCHlC6LN3gc-O","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:45:07.125Z","agent":"crew","event":"stage","issueKey":"AaKMxUPrCHlC6LN3gc-O","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":5961}
+{"ts":"2026-12-19T11:45:07.126Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPrCHlC6LN3gc-O","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5963}
+{"ts":"2026-12-19T11:45:07.332Z","agent":"fixer","event":"stage","issueKey":"AaKMxUNFCHlC6LN3gc9z","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:45:11.948Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUNFCHlC6LN3gc9z","stage":"fixing","result":"branch created","durationMs":4617}
+{"ts":"2026-12-19T11:45:13.415Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUNFCHlC6LN3gc9z","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:45:13.429Z","agent":"crew","event":"retry","issueKey":"AaKMxUNFCHlC6LN3gc9z","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6099}
+{"ts":"2026-12-19T11:45:13.429Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUNFCHlC6LN3gc9z","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6100}
+{"ts":"2026-12-19T11:45:13.433Z","agent":"fixer","event":"stage","issueKey":"AaKMxUNFCHlC6LN3gc9z","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:45:18.198Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUNFCHlC6LN3gc9z","stage":"fixing","result":"local branch reset to base","durationMs":4766}
+{"ts":"2026-12-19T11:45:19.674Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUNFCHlC6LN3gc9z","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:45:19.690Z","agent":"crew","event":"retry","issueKey":"AaKMxUNFCHlC6LN3gc9z","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6259}
+{"ts":"2026-12-19T11:45:19.691Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUNFCHlC6LN3gc9z","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6261}
+{"ts":"2026-12-19T11:45:19.697Z","agent":"fixer","event":"stage","issueKey":"AaKMxUNFCHlC6LN3gc9z","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:45:24.410Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUNFCHlC6LN3gc9z","stage":"fixing","result":"local branch reset to base","durationMs":4714}
+{"ts":"2026-12-19T11:45:25.863Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUNFCHlC6LN3gc9z","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:45:25.882Z","agent":"crew","event":"stage","issueKey":"AaKMxUNFCHlC6LN3gc9z","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":6189}
+{"ts":"2026-12-19T11:45:25.883Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUNFCHlC6LN3gc9z","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6192}
+{"ts":"2026-12-19T11:45:26.078Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPlCHlC6LN3gc-L","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:45:30.560Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPlCHlC6LN3gc-L","stage":"fixing","result":"branch created","durationMs":4483}
+{"ts":"2026-12-19T11:45:32.218Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPlCHlC6LN3gc-L","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:45:32.236Z","agent":"crew","event":"retry","issueKey":"AaKMxUPlCHlC6LN3gc-L","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6160}
+{"ts":"2026-12-19T11:45:32.239Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPlCHlC6LN3gc-L","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6164}
+{"ts":"2026-12-19T11:45:32.245Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPlCHlC6LN3gc-L","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:45:37.802Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPlCHlC6LN3gc-L","stage":"fixing","result":"local branch reset to base","durationMs":5558}
+{"ts":"2026-12-19T11:45:39.883Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPlCHlC6LN3gc-L","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:45:39.931Z","agent":"crew","event":"retry","issueKey":"AaKMxUPlCHlC6LN3gc-L","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":7689}
+{"ts":"2026-12-19T11:45:39.943Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPlCHlC6LN3gc-L","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":7703}
+{"ts":"2026-12-19T11:45:39.957Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPlCHlC6LN3gc-L","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:45:44.653Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPlCHlC6LN3gc-L","stage":"fixing","result":"local branch reset to base","durationMs":4698}
+{"ts":"2026-12-19T11:45:46.195Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPlCHlC6LN3gc-L","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:45:46.218Z","agent":"crew","event":"stage","issueKey":"AaKMxUPlCHlC6LN3gc-L","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":6272}
+{"ts":"2026-12-19T11:45:46.220Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPlCHlC6LN3gc-L","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6275}
+{"ts":"2026-12-19T11:45:46.482Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQjCHlC6LN3gc-h","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:45:51.611Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQjCHlC6LN3gc-h","stage":"fixing","result":"branch created","durationMs":5131}
+{"ts":"2026-12-19T11:45:53.270Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQjCHlC6LN3gc-h","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:45:53.286Z","agent":"crew","event":"retry","issueKey":"AaKMxUQjCHlC6LN3gc-h","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6810}
+{"ts":"2026-12-19T11:45:53.287Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQjCHlC6LN3gc-h","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6812}
+{"ts":"2026-12-19T11:45:53.291Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQjCHlC6LN3gc-h","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:46:00.373Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQjCHlC6LN3gc-h","stage":"fixing","result":"local branch reset to base","durationMs":7083}
+{"ts":"2026-12-19T11:46:03.554Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQjCHlC6LN3gc-h","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:46:03.581Z","agent":"crew","event":"retry","issueKey":"AaKMxUQjCHlC6LN3gc-h","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":10292}
+{"ts":"2026-12-19T11:46:03.582Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQjCHlC6LN3gc-h","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":10295}
+{"ts":"2026-12-19T11:46:03.589Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQjCHlC6LN3gc-h","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:46:09.362Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQjCHlC6LN3gc-h","stage":"fixing","result":"local branch reset to base","durationMs":5776}
+{"ts":"2026-12-19T11:46:11.063Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQjCHlC6LN3gc-h","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:46:11.078Z","agent":"crew","event":"stage","issueKey":"AaKMxUQjCHlC6LN3gc-h","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":7495}
+{"ts":"2026-12-19T11:46:11.078Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQjCHlC6LN3gc-h","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":7496}
+{"ts":"2026-12-19T11:46:11.271Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc95","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:46:16.147Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPICHlC6LN3gc95","stage":"fixing","result":"branch created","durationMs":4877}
+{"ts":"2026-12-19T11:46:17.959Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPICHlC6LN3gc95","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:46:17.977Z","agent":"crew","event":"retry","issueKey":"AaKMxUPICHlC6LN3gc95","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6709}
+{"ts":"2026-12-19T11:46:17.978Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPICHlC6LN3gc95","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6711}
+{"ts":"2026-12-19T11:46:17.984Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc95","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:46:22.915Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPICHlC6LN3gc95","stage":"fixing","result":"local branch reset to base","durationMs":4933}
+{"ts":"2026-12-19T11:46:24.646Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPICHlC6LN3gc95","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:46:24.665Z","agent":"crew","event":"retry","issueKey":"AaKMxUPICHlC6LN3gc95","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6686}
+{"ts":"2026-12-19T11:46:24.665Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPICHlC6LN3gc95","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6687}
+{"ts":"2026-12-19T11:46:24.676Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc95","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:46:29.972Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPICHlC6LN3gc95","stage":"fixing","result":"local branch reset to base","durationMs":5297}
+{"ts":"2026-12-19T11:46:32.886Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPICHlC6LN3gc95","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:46:32.912Z","agent":"crew","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc95","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":8244}
+{"ts":"2026-12-19T11:46:32.913Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPICHlC6LN3gc95","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":8247}
+{"ts":"2026-12-19T11:46:33.229Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc96","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:46:40.104Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPICHlC6LN3gc96","stage":"fixing","result":"branch created","durationMs":6876}
+{"ts":"2026-12-19T11:46:42.760Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPICHlC6LN3gc96","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:46:42.776Z","agent":"crew","event":"retry","issueKey":"AaKMxUPICHlC6LN3gc96","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":9550}
+{"ts":"2026-12-19T11:46:42.776Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPICHlC6LN3gc96","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":9551}
+{"ts":"2026-12-19T11:46:42.779Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc96","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:46:47.679Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPICHlC6LN3gc96","stage":"fixing","result":"local branch reset to base","durationMs":4901}
+{"ts":"2026-12-19T11:46:49.354Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPICHlC6LN3gc96","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:46:49.373Z","agent":"crew","event":"retry","issueKey":"AaKMxUPICHlC6LN3gc96","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6594}
+{"ts":"2026-12-19T11:46:49.373Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPICHlC6LN3gc96","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6597}
+{"ts":"2026-12-19T11:46:49.380Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc96","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:46:54.157Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPICHlC6LN3gc96","stage":"fixing","result":"local branch reset to base","durationMs":4778}
+{"ts":"2026-12-19T11:46:55.856Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPICHlC6LN3gc96","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:46:55.878Z","agent":"crew","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc96","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":6503}
+{"ts":"2026-12-19T11:46:55.879Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPICHlC6LN3gc96","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6505}
+{"ts":"2026-12-19T11:46:56.061Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc97","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:47:01.071Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPICHlC6LN3gc97","stage":"fixing","result":"branch created","durationMs":5011}
+{"ts":"2026-12-19T11:47:04.919Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPICHlC6LN3gc97","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:47:04.933Z","agent":"crew","event":"retry","issueKey":"AaKMxUPICHlC6LN3gc97","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":8874}
+{"ts":"2026-12-19T11:47:04.933Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPICHlC6LN3gc97","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":8875}
+{"ts":"2026-12-19T11:47:04.940Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc97","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:47:09.773Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPICHlC6LN3gc97","stage":"fixing","result":"local branch reset to base","durationMs":4834}
+{"ts":"2026-12-19T11:47:11.398Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPICHlC6LN3gc97","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:47:11.419Z","agent":"crew","event":"retry","issueKey":"AaKMxUPICHlC6LN3gc97","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6482}
+{"ts":"2026-12-19T11:47:11.420Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPICHlC6LN3gc97","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6485}
+{"ts":"2026-12-19T11:47:11.425Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc97","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:47:16.395Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPICHlC6LN3gc97","stage":"fixing","result":"local branch reset to base","durationMs":4970}
+{"ts":"2026-12-19T11:47:18.125Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPICHlC6LN3gc97","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:47:18.158Z","agent":"crew","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc97","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":6735}
+{"ts":"2026-12-19T11:47:18.159Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPICHlC6LN3gc97","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6739}
+{"ts":"2026-12-19T11:47:18.438Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc98","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:47:23.322Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPICHlC6LN3gc98","stage":"fixing","result":"branch created","durationMs":4886}
+{"ts":"2026-12-19T11:47:24.963Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPICHlC6LN3gc98","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:47:24.980Z","agent":"crew","event":"retry","issueKey":"AaKMxUPICHlC6LN3gc98","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6545}
+{"ts":"2026-12-19T11:47:24.980Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPICHlC6LN3gc98","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6547}
+{"ts":"2026-12-19T11:47:24.988Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc98","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:47:29.697Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPICHlC6LN3gc98","stage":"fixing","result":"local branch reset to base","durationMs":4710}
+{"ts":"2026-12-19T11:47:31.478Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPICHlC6LN3gc98","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:47:31.499Z","agent":"crew","event":"retry","issueKey":"AaKMxUPICHlC6LN3gc98","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6515}
+{"ts":"2026-12-19T11:47:31.499Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPICHlC6LN3gc98","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6518}
+{"ts":"2026-12-19T11:47:31.505Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc98","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:47:36.154Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPICHlC6LN3gc98","stage":"fixing","result":"local branch reset to base","durationMs":4650}
+{"ts":"2026-12-19T11:47:37.903Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPICHlC6LN3gc98","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:47:37.921Z","agent":"crew","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc98","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":6417}
+{"ts":"2026-12-19T11:47:37.922Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPICHlC6LN3gc98","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6421}
+{"ts":"2026-12-19T11:47:38.124Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc99","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:47:43.035Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPICHlC6LN3gc99","stage":"fixing","result":"branch created","durationMs":4912}
+{"ts":"2026-12-19T11:47:44.713Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPICHlC6LN3gc99","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:47:44.729Z","agent":"crew","event":"retry","issueKey":"AaKMxUPICHlC6LN3gc99","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6607}
+{"ts":"2026-12-19T11:47:44.730Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPICHlC6LN3gc99","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6609}
+{"ts":"2026-12-19T11:47:44.736Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc99","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:47:49.607Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPICHlC6LN3gc99","stage":"fixing","result":"local branch reset to base","durationMs":4872}
+{"ts":"2026-12-19T11:47:51.466Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPICHlC6LN3gc99","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:47:51.491Z","agent":"crew","event":"retry","issueKey":"AaKMxUPICHlC6LN3gc99","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6758}
+{"ts":"2026-12-19T11:47:51.491Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPICHlC6LN3gc99","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6760}
+{"ts":"2026-12-19T11:47:51.498Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc99","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:47:56.326Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPICHlC6LN3gc99","stage":"fixing","result":"local branch reset to base","durationMs":4829}
+{"ts":"2026-12-19T11:47:57.981Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPICHlC6LN3gc99","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:47:58.004Z","agent":"crew","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc99","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":6511}
+{"ts":"2026-12-19T11:47:58.004Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPICHlC6LN3gc99","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6512}
+{"ts":"2026-12-19T11:47:58.221Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc9-","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:48:03.349Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPICHlC6LN3gc9-","stage":"fixing","result":"branch created","durationMs":5129}
+{"ts":"2026-12-19T11:48:05.008Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPICHlC6LN3gc9-","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:48:05.025Z","agent":"crew","event":"retry","issueKey":"AaKMxUPICHlC6LN3gc9-","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6808}
+{"ts":"2026-12-19T11:48:05.025Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPICHlC6LN3gc9-","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6809}
+{"ts":"2026-12-19T11:48:05.030Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc9-","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:48:09.814Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPICHlC6LN3gc9-","stage":"fixing","result":"local branch reset to base","durationMs":4785}
+{"ts":"2026-12-19T11:48:11.409Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPICHlC6LN3gc9-","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:48:11.427Z","agent":"crew","event":"retry","issueKey":"AaKMxUPICHlC6LN3gc9-","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6400}
+{"ts":"2026-12-19T11:48:11.428Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPICHlC6LN3gc9-","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6402}
+{"ts":"2026-12-19T11:48:11.437Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc9-","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:48:16.392Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPICHlC6LN3gc9-","stage":"fixing","result":"local branch reset to base","durationMs":4959}
+{"ts":"2026-12-19T11:48:18.120Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPICHlC6LN3gc9-","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:48:18.140Z","agent":"crew","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc9-","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":6710}
+{"ts":"2026-12-19T11:48:18.141Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPICHlC6LN3gc9-","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6712}
+{"ts":"2026-12-19T11:48:18.344Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc9_","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:48:23.218Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPICHlC6LN3gc9_","stage":"fixing","result":"branch created","durationMs":4875}
+{"ts":"2026-12-19T11:48:25.045Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPICHlC6LN3gc9_","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:48:25.061Z","agent":"crew","event":"retry","issueKey":"AaKMxUPICHlC6LN3gc9_","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6720}
+{"ts":"2026-12-19T11:48:25.061Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPICHlC6LN3gc9_","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6721}
+{"ts":"2026-12-19T11:48:25.066Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc9_","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:48:29.792Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPICHlC6LN3gc9_","stage":"fixing","result":"local branch reset to base","durationMs":4727}
+{"ts":"2026-12-19T11:48:31.524Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPICHlC6LN3gc9_","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:48:31.593Z","agent":"crew","event":"retry","issueKey":"AaKMxUPICHlC6LN3gc9_","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6503}
+{"ts":"2026-12-19T11:48:31.604Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPICHlC6LN3gc9_","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6542}
+{"ts":"2026-12-19T11:48:31.631Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc9_","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:48:36.641Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPICHlC6LN3gc9_","stage":"fixing","result":"local branch reset to base","durationMs":5011}
+{"ts":"2026-12-19T11:48:38.260Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPICHlC6LN3gc9_","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:48:38.277Z","agent":"crew","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc9_","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":6671}
+{"ts":"2026-12-19T11:48:38.278Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPICHlC6LN3gc9_","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6673}
+{"ts":"2026-12-19T11:48:38.470Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPlCHlC6LN3gc-M","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:48:43.378Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPlCHlC6LN3gc-M","stage":"fixing","result":"branch created","durationMs":4909}
+{"ts":"2026-12-19T11:48:45.252Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPlCHlC6LN3gc-M","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:48:45.278Z","agent":"crew","event":"retry","issueKey":"AaKMxUPlCHlC6LN3gc-M","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6810}
+{"ts":"2026-12-19T11:48:45.279Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPlCHlC6LN3gc-M","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6812}
+{"ts":"2026-12-19T11:48:45.289Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPlCHlC6LN3gc-M","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:48:50.988Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPlCHlC6LN3gc-M","stage":"fixing","result":"local branch reset to base","durationMs":5700}
+{"ts":"2026-12-19T11:48:53.301Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPlCHlC6LN3gc-M","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:48:53.328Z","agent":"crew","event":"retry","issueKey":"AaKMxUPlCHlC6LN3gc-M","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":8047}
+{"ts":"2026-12-19T11:48:53.329Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPlCHlC6LN3gc-M","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":8049}
+{"ts":"2026-12-19T11:48:53.337Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPlCHlC6LN3gc-M","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:48:58.840Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPlCHlC6LN3gc-M","stage":"fixing","result":"local branch reset to base","durationMs":5504}
+{"ts":"2026-12-19T11:49:00.546Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPlCHlC6LN3gc-M","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:49:00.560Z","agent":"crew","event":"stage","issueKey":"AaKMxUPlCHlC6LN3gc-M","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":7230}
+{"ts":"2026-12-19T11:49:00.561Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPlCHlC6LN3gc-M","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":7232}
+{"ts":"2026-12-19T11:49:00.746Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPlCHlC6LN3gc-N","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:49:05.776Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPlCHlC6LN3gc-N","stage":"fixing","result":"branch created","durationMs":5032}
+{"ts":"2026-12-19T11:49:07.578Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPlCHlC6LN3gc-N","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:49:07.600Z","agent":"crew","event":"retry","issueKey":"AaKMxUPlCHlC6LN3gc-N","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6856}
+{"ts":"2026-12-19T11:49:07.600Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPlCHlC6LN3gc-N","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6859}
+{"ts":"2026-12-19T11:49:07.606Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPlCHlC6LN3gc-N","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:49:12.610Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPlCHlC6LN3gc-N","stage":"fixing","result":"local branch reset to base","durationMs":5006}
+{"ts":"2026-12-19T11:49:14.232Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPlCHlC6LN3gc-N","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:49:14.254Z","agent":"crew","event":"retry","issueKey":"AaKMxUPlCHlC6LN3gc-N","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6649}
+{"ts":"2026-12-19T11:49:14.255Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPlCHlC6LN3gc-N","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6654}
+{"ts":"2026-12-19T11:49:14.262Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPlCHlC6LN3gc-N","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:49:19.087Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPlCHlC6LN3gc-N","stage":"fixing","result":"local branch reset to base","durationMs":4826}
+{"ts":"2026-12-19T11:49:20.779Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPlCHlC6LN3gc-N","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:49:20.802Z","agent":"crew","event":"stage","issueKey":"AaKMxUPlCHlC6LN3gc-N","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":6544}
+{"ts":"2026-12-19T11:49:20.803Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPlCHlC6LN3gc-N","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6547}
+{"ts":"2026-12-19T11:49:21.015Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQ0CHlC6LN3gc-n","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:49:26.026Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQ0CHlC6LN3gc-n","stage":"fixing","result":"branch created","durationMs":5012}
+{"ts":"2026-12-19T11:49:27.682Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQ0CHlC6LN3gc-n","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:49:27.702Z","agent":"crew","event":"retry","issueKey":"AaKMxUQ0CHlC6LN3gc-n","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6689}
+{"ts":"2026-12-19T11:49:27.703Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQ0CHlC6LN3gc-n","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6692}
+{"ts":"2026-12-19T11:49:27.708Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQ0CHlC6LN3gc-n","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:49:32.556Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQ0CHlC6LN3gc-n","stage":"fixing","result":"local branch reset to base","durationMs":4849}
+{"ts":"2026-12-19T11:49:34.152Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQ0CHlC6LN3gc-n","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:49:34.167Z","agent":"crew","event":"retry","issueKey":"AaKMxUQ0CHlC6LN3gc-n","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6462}
+{"ts":"2026-12-19T11:49:34.167Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQ0CHlC6LN3gc-n","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6463}
+{"ts":"2026-12-19T11:49:34.172Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQ0CHlC6LN3gc-n","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:49:39.221Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQ0CHlC6LN3gc-n","stage":"fixing","result":"local branch reset to base","durationMs":5050}
+{"ts":"2026-12-19T11:49:40.860Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQ0CHlC6LN3gc-n","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:49:40.877Z","agent":"crew","event":"stage","issueKey":"AaKMxUQ0CHlC6LN3gc-n","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":6707}
+{"ts":"2026-12-19T11:49:40.877Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQ0CHlC6LN3gc-n","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6709}
+{"ts":"2026-12-19T11:49:41.079Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQRCHlC6LN3gc-U","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:49:45.833Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQRCHlC6LN3gc-U","stage":"fixing","result":"branch created","durationMs":4755}
+{"ts":"2026-12-19T11:49:47.469Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQRCHlC6LN3gc-U","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:49:47.489Z","agent":"crew","event":"retry","issueKey":"AaKMxUQRCHlC6LN3gc-U","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6411}
+{"ts":"2026-12-19T11:49:47.489Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQRCHlC6LN3gc-U","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6413}
+{"ts":"2026-12-19T11:49:47.493Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQRCHlC6LN3gc-U","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:49:53.425Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQRCHlC6LN3gc-U","stage":"fixing","result":"local branch reset to base","durationMs":5933}
+{"ts":"2026-12-19T11:49:56.309Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQRCHlC6LN3gc-U","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:49:56.348Z","agent":"crew","event":"retry","issueKey":"AaKMxUQRCHlC6LN3gc-U","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":8854}
+{"ts":"2026-12-19T11:49:56.349Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQRCHlC6LN3gc-U","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":8859}
+{"ts":"2026-12-19T11:49:56.359Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQRCHlC6LN3gc-U","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:50:02.489Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQRCHlC6LN3gc-U","stage":"fixing","result":"local branch reset to base","durationMs":6131}
+{"ts":"2026-12-19T11:50:04.391Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQRCHlC6LN3gc-U","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:50:04.410Z","agent":"crew","event":"stage","issueKey":"AaKMxUQRCHlC6LN3gc-U","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":8057}
+{"ts":"2026-12-19T11:50:04.411Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQRCHlC6LN3gc-U","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":8059}
+{"ts":"2026-12-19T11:50:04.604Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQbCHlC6LN3gc-b","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:50:09.664Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQbCHlC6LN3gc-b","stage":"fixing","result":"branch created","durationMs":5061}
+{"ts":"2026-12-19T11:50:11.567Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQbCHlC6LN3gc-b","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:50:11.587Z","agent":"crew","event":"retry","issueKey":"AaKMxUQbCHlC6LN3gc-b","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6984}
+{"ts":"2026-12-19T11:50:11.588Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQbCHlC6LN3gc-b","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6987}
+{"ts":"2026-12-19T11:50:11.593Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQbCHlC6LN3gc-b","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:50:16.525Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQbCHlC6LN3gc-b","stage":"fixing","result":"local branch reset to base","durationMs":4933}
+{"ts":"2026-12-19T11:50:18.324Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQbCHlC6LN3gc-b","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:50:18.344Z","agent":"crew","event":"retry","issueKey":"AaKMxUQbCHlC6LN3gc-b","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6755}
+{"ts":"2026-12-19T11:50:18.345Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQbCHlC6LN3gc-b","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6757}
+{"ts":"2026-12-19T11:50:18.351Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQbCHlC6LN3gc-b","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:50:23.270Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQbCHlC6LN3gc-b","stage":"fixing","result":"local branch reset to base","durationMs":4920}
+{"ts":"2026-12-19T11:50:24.948Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQbCHlC6LN3gc-b","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:50:24.960Z","agent":"crew","event":"stage","issueKey":"AaKMxUQbCHlC6LN3gc-b","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":6613}
+{"ts":"2026-12-19T11:50:24.961Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQbCHlC6LN3gc-b","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6615}
+{"ts":"2026-12-19T11:50:25.177Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQhCHlC6LN3gc-d","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:50:30.034Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQhCHlC6LN3gc-d","stage":"fixing","result":"branch created","durationMs":4858}
+{"ts":"2026-12-19T11:50:31.698Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQhCHlC6LN3gc-d","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:50:31.713Z","agent":"crew","event":"retry","issueKey":"AaKMxUQhCHlC6LN3gc-d","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6537}
+{"ts":"2026-12-19T11:50:31.713Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQhCHlC6LN3gc-d","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6538}
+{"ts":"2026-12-19T11:50:31.717Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQhCHlC6LN3gc-d","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:50:35.588Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQhCHlC6LN3gc-d","stage":"fixing","result":"local branch reset to base","durationMs":3872}
+{"ts":"2026-12-19T11:50:37.385Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQhCHlC6LN3gc-d","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:50:37.401Z","agent":"crew","event":"retry","issueKey":"AaKMxUQhCHlC6LN3gc-d","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5685}
+{"ts":"2026-12-19T11:50:37.402Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQhCHlC6LN3gc-d","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5688}
+{"ts":"2026-12-19T11:50:37.410Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQhCHlC6LN3gc-d","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:50:41.200Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQhCHlC6LN3gc-d","stage":"fixing","result":"local branch reset to base","durationMs":3791}
+{"ts":"2026-12-19T11:50:42.968Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQhCHlC6LN3gc-d","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:50:42.980Z","agent":"crew","event":"stage","issueKey":"AaKMxUQhCHlC6LN3gc-d","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":5576}
+{"ts":"2026-12-19T11:50:42.980Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQhCHlC6LN3gc-d","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5577}
+{"ts":"2026-12-19T11:50:43.284Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQhCHlC6LN3gc-e","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:50:47.070Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQhCHlC6LN3gc-e","stage":"fixing","result":"branch created","durationMs":3787}
+{"ts":"2026-12-19T11:50:48.776Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQhCHlC6LN3gc-e","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:50:48.790Z","agent":"crew","event":"retry","issueKey":"AaKMxUQhCHlC6LN3gc-e","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5512}
+{"ts":"2026-12-19T11:50:48.791Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQhCHlC6LN3gc-e","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5514}
+{"ts":"2026-12-19T11:50:48.797Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQhCHlC6LN3gc-e","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:50:52.797Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQhCHlC6LN3gc-e","stage":"fixing","result":"local branch reset to base","durationMs":4002}
+{"ts":"2026-12-19T11:50:54.506Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQhCHlC6LN3gc-e","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:50:54.531Z","agent":"crew","event":"retry","issueKey":"AaKMxUQhCHlC6LN3gc-e","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5737}
+{"ts":"2026-12-19T11:50:54.532Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQhCHlC6LN3gc-e","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5741}
+{"ts":"2026-12-19T11:50:54.539Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQhCHlC6LN3gc-e","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:50:58.412Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQhCHlC6LN3gc-e","stage":"fixing","result":"local branch reset to base","durationMs":3875}
+{"ts":"2026-12-19T11:51:00.061Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQhCHlC6LN3gc-e","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:51:00.086Z","agent":"crew","event":"stage","issueKey":"AaKMxUQhCHlC6LN3gc-e","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":5552}
+{"ts":"2026-12-19T11:51:00.087Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQhCHlC6LN3gc-e","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5554}
+{"ts":"2026-12-19T11:51:00.290Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQhCHlC6LN3gc-f","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:51:04.254Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQhCHlC6LN3gc-f","stage":"fixing","result":"branch created","durationMs":3964}
+{"ts":"2026-12-19T11:51:06.096Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQhCHlC6LN3gc-f","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:51:06.109Z","agent":"crew","event":"retry","issueKey":"AaKMxUQhCHlC6LN3gc-f","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5820}
+{"ts":"2026-12-19T11:51:06.109Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQhCHlC6LN3gc-f","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5821}
+{"ts":"2026-12-19T11:51:06.118Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQhCHlC6LN3gc-f","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:51:10.223Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQhCHlC6LN3gc-f","stage":"fixing","result":"local branch reset to base","durationMs":4109}
+{"ts":"2026-12-19T11:51:12.290Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQhCHlC6LN3gc-f","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:51:12.306Z","agent":"crew","event":"retry","issueKey":"AaKMxUQhCHlC6LN3gc-f","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6195}
+{"ts":"2026-12-19T11:51:12.307Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQhCHlC6LN3gc-f","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6197}
+{"ts":"2026-12-19T11:51:12.316Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQhCHlC6LN3gc-f","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:51:16.163Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQhCHlC6LN3gc-f","stage":"fixing","result":"local branch reset to base","durationMs":3848}
+{"ts":"2026-12-19T11:51:17.882Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQhCHlC6LN3gc-f","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:51:17.910Z","agent":"crew","event":"stage","issueKey":"AaKMxUQhCHlC6LN3gc-f","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":5600}
+{"ts":"2026-12-19T11:51:17.911Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQhCHlC6LN3gc-f","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5603}
+{"ts":"2026-12-19T11:51:18.130Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQhCHlC6LN3gc-g","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:51:21.953Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQhCHlC6LN3gc-g","stage":"fixing","result":"branch created","durationMs":3825}
+{"ts":"2026-12-19T11:51:23.684Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQhCHlC6LN3gc-g","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:51:23.699Z","agent":"crew","event":"retry","issueKey":"AaKMxUQhCHlC6LN3gc-g","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5573}
+{"ts":"2026-12-19T11:51:23.700Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQhCHlC6LN3gc-g","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5575}
+{"ts":"2026-12-19T11:51:23.703Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQhCHlC6LN3gc-g","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:51:27.589Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQhCHlC6LN3gc-g","stage":"fixing","result":"local branch reset to base","durationMs":3887}
+{"ts":"2026-12-19T11:51:29.259Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQhCHlC6LN3gc-g","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:51:29.279Z","agent":"crew","event":"retry","issueKey":"AaKMxUQhCHlC6LN3gc-g","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5577}
+{"ts":"2026-12-19T11:51:29.280Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQhCHlC6LN3gc-g","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5580}
+{"ts":"2026-12-19T11:51:29.285Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQhCHlC6LN3gc-g","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:51:33.096Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQhCHlC6LN3gc-g","stage":"fixing","result":"local branch reset to base","durationMs":3812}
+{"ts":"2026-12-19T11:51:34.816Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQhCHlC6LN3gc-g","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:51:34.838Z","agent":"crew","event":"stage","issueKey":"AaKMxUQhCHlC6LN3gc-g","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":5556}
+{"ts":"2026-12-19T11:51:34.841Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQhCHlC6LN3gc-g","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5561}
+{"ts":"2026-12-19T11:51:35.243Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQoCHlC6LN3gc-j","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:51:39.049Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQoCHlC6LN3gc-j","stage":"fixing","result":"branch created","durationMs":3808}
+{"ts":"2026-12-19T11:51:40.731Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQoCHlC6LN3gc-j","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:51:40.747Z","agent":"crew","event":"retry","issueKey":"AaKMxUQoCHlC6LN3gc-j","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5507}
+{"ts":"2026-12-19T11:51:40.748Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQoCHlC6LN3gc-j","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5509}
+{"ts":"2026-12-19T11:51:40.751Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQoCHlC6LN3gc-j","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:51:44.582Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQoCHlC6LN3gc-j","stage":"fixing","result":"local branch reset to base","durationMs":3832}
+{"ts":"2026-12-19T11:51:46.238Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQoCHlC6LN3gc-j","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:51:46.255Z","agent":"crew","event":"retry","issueKey":"AaKMxUQoCHlC6LN3gc-j","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5506}
+{"ts":"2026-12-19T11:51:46.256Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQoCHlC6LN3gc-j","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5508}
+{"ts":"2026-12-19T11:51:46.265Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQoCHlC6LN3gc-j","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:51:50.203Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQoCHlC6LN3gc-j","stage":"fixing","result":"local branch reset to base","durationMs":3940}
+{"ts":"2026-12-19T11:51:51.937Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQoCHlC6LN3gc-j","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:51:51.959Z","agent":"crew","event":"stage","issueKey":"AaKMxUQoCHlC6LN3gc-j","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":5700}
+{"ts":"2026-12-19T11:51:51.960Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQoCHlC6LN3gc-j","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5703}
+{"ts":"2026-12-19T11:51:52.167Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQTCHlC6LN3gc-V","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:51:56.068Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQTCHlC6LN3gc-V","stage":"fixing","result":"branch created","durationMs":3901}
+{"ts":"2026-12-19T11:51:57.863Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQTCHlC6LN3gc-V","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:51:57.878Z","agent":"crew","event":"retry","issueKey":"AaKMxUQTCHlC6LN3gc-V","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5713}
+{"ts":"2026-12-19T11:51:57.879Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQTCHlC6LN3gc-V","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5715}
+{"ts":"2026-12-19T11:51:57.884Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQTCHlC6LN3gc-V","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:52:01.616Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQTCHlC6LN3gc-V","stage":"fixing","result":"local branch reset to base","durationMs":3733}
+{"ts":"2026-12-19T11:52:03.314Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQTCHlC6LN3gc-V","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:52:03.332Z","agent":"crew","event":"retry","issueKey":"AaKMxUQTCHlC6LN3gc-V","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5450}
+{"ts":"2026-12-19T11:52:03.332Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQTCHlC6LN3gc-V","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5452}
+{"ts":"2026-12-19T11:52:03.338Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQTCHlC6LN3gc-V","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:52:07.252Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQTCHlC6LN3gc-V","stage":"fixing","result":"local branch reset to base","durationMs":3915}
+{"ts":"2026-12-19T11:52:08.949Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQTCHlC6LN3gc-V","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:52:08.966Z","agent":"crew","event":"stage","issueKey":"AaKMxUQTCHlC6LN3gc-V","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":5632}
+{"ts":"2026-12-19T11:52:08.967Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQTCHlC6LN3gc-V","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5634}
+{"ts":"2026-12-19T11:52:09.154Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQ2CHlC6LN3gc-p","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:52:12.922Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQ2CHlC6LN3gc-p","stage":"fixing","result":"branch created","durationMs":3770}
+{"ts":"2026-12-19T11:52:14.628Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQ2CHlC6LN3gc-p","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:52:14.646Z","agent":"crew","event":"retry","issueKey":"AaKMxUQ2CHlC6LN3gc-p","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5495}
+{"ts":"2026-12-19T11:52:14.646Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQ2CHlC6LN3gc-p","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5497}
+{"ts":"2026-12-19T11:52:14.653Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQ2CHlC6LN3gc-p","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:52:18.373Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQ2CHlC6LN3gc-p","stage":"fixing","result":"local branch reset to base","durationMs":3721}
+{"ts":"2026-12-19T11:52:20.172Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQ2CHlC6LN3gc-p","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:52:20.188Z","agent":"crew","event":"retry","issueKey":"AaKMxUQ2CHlC6LN3gc-p","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5540}
+{"ts":"2026-12-19T11:52:20.189Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQ2CHlC6LN3gc-p","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5542}
+{"ts":"2026-12-19T11:52:20.195Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQ2CHlC6LN3gc-p","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:52:24.205Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQ2CHlC6LN3gc-p","stage":"fixing","result":"local branch reset to base","durationMs":4011}
+{"ts":"2026-12-19T11:52:25.866Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQ2CHlC6LN3gc-p","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:52:25.885Z","agent":"crew","event":"stage","issueKey":"AaKMxUQ2CHlC6LN3gc-p","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":5694}
+{"ts":"2026-12-19T11:52:25.886Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQ2CHlC6LN3gc-p","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5697}
+{"ts":"2026-12-19T11:52:26.076Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQ2CHlC6LN3gc-q","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:52:29.929Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQ2CHlC6LN3gc-q","stage":"fixing","result":"branch created","durationMs":3856}
+{"ts":"2026-12-19T11:52:31.587Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQ2CHlC6LN3gc-q","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:52:31.604Z","agent":"crew","event":"retry","issueKey":"AaKMxUQ2CHlC6LN3gc-q","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5533}
+{"ts":"2026-12-19T11:52:31.604Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQ2CHlC6LN3gc-q","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5534}
+{"ts":"2026-12-19T11:52:31.608Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQ2CHlC6LN3gc-q","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:52:35.365Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQ2CHlC6LN3gc-q","stage":"fixing","result":"local branch reset to base","durationMs":3758}
+{"ts":"2026-12-19T11:52:37.159Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQ2CHlC6LN3gc-q","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:52:37.214Z","agent":"crew","event":"retry","issueKey":"AaKMxUQ2CHlC6LN3gc-q","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5606}
+{"ts":"2026-12-19T11:52:37.246Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQ2CHlC6LN3gc-q","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5641}
+{"ts":"2026-12-19T11:52:37.274Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQ2CHlC6LN3gc-q","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:52:41.045Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQ2CHlC6LN3gc-q","stage":"fixing","result":"local branch reset to base","durationMs":3773}
+{"ts":"2026-12-19T11:52:42.750Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQ2CHlC6LN3gc-q","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:52:42.767Z","agent":"crew","event":"stage","issueKey":"AaKMxUQ2CHlC6LN3gc-q","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":5518}
+{"ts":"2026-12-19T11:52:42.768Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQ2CHlC6LN3gc-q","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5520}
+{"ts":"2026-12-19T11:52:42.973Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQrCHlC6LN3gc-l","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:52:48.200Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQrCHlC6LN3gc-l","stage":"fixing","result":"branch created","durationMs":5228}
+{"ts":"2026-12-19T11:52:51.165Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQrCHlC6LN3gc-l","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:52:51.198Z","agent":"crew","event":"retry","issueKey":"AaKMxUQrCHlC6LN3gc-l","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":8223}
+{"ts":"2026-12-19T11:52:51.199Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQrCHlC6LN3gc-l","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":8229}
+{"ts":"2026-12-19T11:52:51.205Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQrCHlC6LN3gc-l","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:52:55.237Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQrCHlC6LN3gc-l","stage":"fixing","result":"local branch reset to base","durationMs":4033}
+{"ts":"2026-12-19T11:52:57.074Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQrCHlC6LN3gc-l","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:52:57.092Z","agent":"crew","event":"retry","issueKey":"AaKMxUQrCHlC6LN3gc-l","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5891}
+{"ts":"2026-12-19T11:52:57.096Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQrCHlC6LN3gc-l","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5896}
+{"ts":"2026-12-19T11:52:57.111Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQrCHlC6LN3gc-l","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:53:01.309Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQrCHlC6LN3gc-l","stage":"fixing","result":"local branch reset to base","durationMs":4200}
+{"ts":"2026-12-19T11:53:03.470Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQrCHlC6LN3gc-l","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:53:03.498Z","agent":"crew","event":"stage","issueKey":"AaKMxUQrCHlC6LN3gc-l","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":6399}
+{"ts":"2026-12-19T11:53:03.498Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQrCHlC6LN3gc-l","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6401}
+{"ts":"2026-12-19T11:53:03.779Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQnCHlC6LN3gc-i","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:53:07.653Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQnCHlC6LN3gc-i","stage":"fixing","result":"branch created","durationMs":3875}
+{"ts":"2026-12-19T11:53:09.393Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQnCHlC6LN3gc-i","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:53:09.415Z","agent":"crew","event":"retry","issueKey":"AaKMxUQnCHlC6LN3gc-i","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5638}
+{"ts":"2026-12-19T11:53:09.416Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQnCHlC6LN3gc-i","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5640}
+{"ts":"2026-12-19T11:53:09.420Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQnCHlC6LN3gc-i","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:53:13.351Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQnCHlC6LN3gc-i","stage":"fixing","result":"local branch reset to base","durationMs":3932}
+{"ts":"2026-12-19T11:53:15.305Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQnCHlC6LN3gc-i","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:53:15.321Z","agent":"crew","event":"retry","issueKey":"AaKMxUQnCHlC6LN3gc-i","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5904}
+{"ts":"2026-12-19T11:53:15.322Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQnCHlC6LN3gc-i","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5906}
+{"ts":"2026-12-19T11:53:15.327Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQnCHlC6LN3gc-i","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:53:19.429Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQnCHlC6LN3gc-i","stage":"fixing","result":"local branch reset to base","durationMs":4103}
+{"ts":"2026-12-19T11:53:21.325Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQnCHlC6LN3gc-i","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:53:21.338Z","agent":"crew","event":"stage","issueKey":"AaKMxUQnCHlC6LN3gc-i","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":6014}
+{"ts":"2026-12-19T11:53:21.338Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQnCHlC6LN3gc-i","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6015}
+{"ts":"2026-12-19T11:53:21.555Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQNCHlC6LN3gc-Q","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:53:25.748Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQNCHlC6LN3gc-Q","stage":"fixing","result":"branch created","durationMs":4196}
+{"ts":"2026-12-19T11:53:28.228Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQNCHlC6LN3gc-Q","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:53:28.245Z","agent":"crew","event":"retry","issueKey":"AaKMxUQNCHlC6LN3gc-Q","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6694}
+{"ts":"2026-12-19T11:53:28.246Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQNCHlC6LN3gc-Q","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6696}
+{"ts":"2026-12-19T11:53:28.250Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQNCHlC6LN3gc-Q","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:53:32.137Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQNCHlC6LN3gc-Q","stage":"fixing","result":"local branch reset to base","durationMs":3888}
+{"ts":"2026-12-19T11:53:33.868Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQNCHlC6LN3gc-Q","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:53:33.887Z","agent":"crew","event":"retry","issueKey":"AaKMxUQNCHlC6LN3gc-Q","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5639}
+{"ts":"2026-12-19T11:53:33.888Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQNCHlC6LN3gc-Q","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5642}
+{"ts":"2026-12-19T11:53:33.895Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQNCHlC6LN3gc-Q","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:53:37.876Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQNCHlC6LN3gc-Q","stage":"fixing","result":"local branch reset to base","durationMs":3982}
+{"ts":"2026-12-19T11:53:39.799Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQNCHlC6LN3gc-Q","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:53:39.821Z","agent":"crew","event":"stage","issueKey":"AaKMxUQNCHlC6LN3gc-Q","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":5931}
+{"ts":"2026-12-19T11:53:39.821Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQNCHlC6LN3gc-Q","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5933}
+{"ts":"2026-12-19T11:53:39.997Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQNCHlC6LN3gc-R","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:53:43.829Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQNCHlC6LN3gc-R","stage":"fixing","result":"branch created","durationMs":3833}
+{"ts":"2026-12-19T11:53:45.524Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQNCHlC6LN3gc-R","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:53:45.540Z","agent":"crew","event":"retry","issueKey":"AaKMxUQNCHlC6LN3gc-R","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5544}
+{"ts":"2026-12-19T11:53:45.541Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQNCHlC6LN3gc-R","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5547}
+{"ts":"2026-12-19T11:53:45.548Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQNCHlC6LN3gc-R","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:53:49.325Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQNCHlC6LN3gc-R","stage":"fixing","result":"local branch reset to base","durationMs":3777}
+{"ts":"2026-12-19T11:53:51.049Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQNCHlC6LN3gc-R","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:53:51.064Z","agent":"crew","event":"retry","issueKey":"AaKMxUQNCHlC6LN3gc-R","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5519}
+{"ts":"2026-12-19T11:53:51.065Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQNCHlC6LN3gc-R","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5521}
+{"ts":"2026-12-19T11:53:51.070Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQNCHlC6LN3gc-R","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:53:55.272Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQNCHlC6LN3gc-R","stage":"fixing","result":"local branch reset to base","durationMs":4203}
+{"ts":"2026-12-19T11:53:58.188Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQNCHlC6LN3gc-R","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:53:58.218Z","agent":"crew","event":"stage","issueKey":"AaKMxUQNCHlC6LN3gc-R","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":7151}
+{"ts":"2026-12-19T11:53:58.218Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQNCHlC6LN3gc-R","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":7153}
+{"ts":"2026-12-19T11:53:58.490Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQNCHlC6LN3gc-S","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:54:02.841Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQNCHlC6LN3gc-S","stage":"fixing","result":"branch created","durationMs":4352}
+{"ts":"2026-12-19T11:54:04.700Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQNCHlC6LN3gc-S","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:54:04.726Z","agent":"crew","event":"retry","issueKey":"AaKMxUQNCHlC6LN3gc-S","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6238}
+{"ts":"2026-12-19T11:54:04.727Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQNCHlC6LN3gc-S","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6241}
+{"ts":"2026-12-19T11:54:04.732Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQNCHlC6LN3gc-S","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:54:09.576Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQNCHlC6LN3gc-S","stage":"fixing","result":"local branch reset to base","durationMs":4846}
+{"ts":"2026-12-19T11:54:11.754Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQNCHlC6LN3gc-S","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:54:11.772Z","agent":"crew","event":"retry","issueKey":"AaKMxUQNCHlC6LN3gc-S","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":7044}
+{"ts":"2026-12-19T11:54:11.773Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQNCHlC6LN3gc-S","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":7046}
+{"ts":"2026-12-19T11:54:11.781Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQNCHlC6LN3gc-S","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:54:16.211Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQNCHlC6LN3gc-S","stage":"fixing","result":"local branch reset to base","durationMs":4432}
+{"ts":"2026-12-19T11:54:17.906Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQNCHlC6LN3gc-S","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:54:17.919Z","agent":"crew","event":"stage","issueKey":"AaKMxUQNCHlC6LN3gc-S","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":6145}
+{"ts":"2026-12-19T11:54:17.919Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQNCHlC6LN3gc-S","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6146}
+{"ts":"2026-12-19T11:54:18.103Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPhCHlC6LN3gc-J","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:54:22.075Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPhCHlC6LN3gc-J","stage":"fixing","result":"branch created","durationMs":3973}
+{"ts":"2026-12-19T11:54:23.834Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPhCHlC6LN3gc-J","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:54:23.849Z","agent":"crew","event":"retry","issueKey":"AaKMxUPhCHlC6LN3gc-J","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5749}
+{"ts":"2026-12-19T11:54:23.849Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPhCHlC6LN3gc-J","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5750}
+{"ts":"2026-12-19T11:54:23.855Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPhCHlC6LN3gc-J","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:54:28.185Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPhCHlC6LN3gc-J","stage":"fixing","result":"local branch reset to base","durationMs":4331}
+{"ts":"2026-12-19T11:54:30.149Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPhCHlC6LN3gc-J","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:54:30.169Z","agent":"crew","event":"retry","issueKey":"AaKMxUPhCHlC6LN3gc-J","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6317}
+{"ts":"2026-12-19T11:54:30.169Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPhCHlC6LN3gc-J","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6319}
+{"ts":"2026-12-19T11:54:30.177Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPhCHlC6LN3gc-J","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:54:34.305Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPhCHlC6LN3gc-J","stage":"fixing","result":"local branch reset to base","durationMs":4130}
+{"ts":"2026-12-19T11:54:36.374Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPhCHlC6LN3gc-J","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:54:36.395Z","agent":"crew","event":"stage","issueKey":"AaKMxUPhCHlC6LN3gc-J","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":6224}
+{"ts":"2026-12-19T11:54:36.396Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPhCHlC6LN3gc-J","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6226}
+{"ts":"2026-12-19T11:54:36.576Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPiCHlC6LN3gc-K","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:54:40.544Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPiCHlC6LN3gc-K","stage":"fixing","result":"branch created","durationMs":3969}
+{"ts":"2026-12-19T11:54:42.080Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPiCHlC6LN3gc-K","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:54:42.099Z","agent":"crew","event":"retry","issueKey":"AaKMxUPiCHlC6LN3gc-K","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5525}
+{"ts":"2026-12-19T11:54:42.099Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPiCHlC6LN3gc-K","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5527}
+{"ts":"2026-12-19T11:54:42.104Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPiCHlC6LN3gc-K","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:54:46.699Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPiCHlC6LN3gc-K","stage":"fixing","result":"local branch reset to base","durationMs":4596}
+{"ts":"2026-12-19T11:54:50.825Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPiCHlC6LN3gc-K","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:54:50.864Z","agent":"crew","event":"retry","issueKey":"AaKMxUPiCHlC6LN3gc-K","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":8761}
+{"ts":"2026-12-19T11:54:50.865Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPiCHlC6LN3gc-K","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":8765}
+{"ts":"2026-12-19T11:54:50.878Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPiCHlC6LN3gc-K","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:54:55.145Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPiCHlC6LN3gc-K","stage":"fixing","result":"local branch reset to base","durationMs":4269}
+{"ts":"2026-12-19T11:54:57.332Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPiCHlC6LN3gc-K","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:54:57.390Z","agent":"crew","event":"stage","issueKey":"AaKMxUPiCHlC6LN3gc-K","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":6521}
+{"ts":"2026-12-19T11:54:57.392Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPiCHlC6LN3gc-K","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6526}
+{"ts":"2026-12-19T11:54:57.942Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPDCHlC6LN3gc93","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:55:02.334Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPDCHlC6LN3gc93","stage":"fixing","result":"branch created","durationMs":4394}
+{"ts":"2026-12-19T11:55:06.316Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPDCHlC6LN3gc93","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:55:06.353Z","agent":"crew","event":"retry","issueKey":"AaKMxUPDCHlC6LN3gc93","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":8418}
+{"ts":"2026-12-19T11:55:06.354Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPDCHlC6LN3gc93","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":8421}
+{"ts":"2026-12-19T11:55:06.368Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPDCHlC6LN3gc93","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:55:10.394Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPDCHlC6LN3gc93","stage":"fixing","result":"local branch reset to base","durationMs":4030}
+{"ts":"2026-12-19T11:55:11.969Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPDCHlC6LN3gc93","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:55:11.985Z","agent":"crew","event":"retry","issueKey":"AaKMxUPDCHlC6LN3gc93","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5629}
+{"ts":"2026-12-19T11:55:11.986Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPDCHlC6LN3gc93","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5631}
+{"ts":"2026-12-19T11:55:11.992Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPDCHlC6LN3gc93","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:55:15.661Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPDCHlC6LN3gc93","stage":"fixing","result":"local branch reset to base","durationMs":3670}
+{"ts":"2026-12-19T11:55:17.223Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPDCHlC6LN3gc93","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:55:17.237Z","agent":"crew","event":"stage","issueKey":"AaKMxUPDCHlC6LN3gc93","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":5250}
+{"ts":"2026-12-19T11:55:17.237Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPDCHlC6LN3gc93","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5251}
+{"ts":"2026-12-19T11:55:17.408Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPDCHlC6LN3gc92","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:55:21.287Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPDCHlC6LN3gc92","stage":"fixing","result":"branch created","durationMs":3880}
+{"ts":"2026-12-19T11:55:22.900Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPDCHlC6LN3gc92","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:55:22.918Z","agent":"crew","event":"retry","issueKey":"AaKMxUPDCHlC6LN3gc92","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5511}
+{"ts":"2026-12-19T11:55:22.918Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPDCHlC6LN3gc92","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5513}
+{"ts":"2026-12-19T11:55:22.924Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPDCHlC6LN3gc92","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:55:26.504Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPDCHlC6LN3gc92","stage":"fixing","result":"local branch reset to base","durationMs":3581}
+{"ts":"2026-12-19T11:55:28.047Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPDCHlC6LN3gc92","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:55:28.067Z","agent":"crew","event":"retry","issueKey":"AaKMxUPDCHlC6LN3gc92","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5147}
+{"ts":"2026-12-19T11:55:28.068Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPDCHlC6LN3gc92","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5149}
+{"ts":"2026-12-19T11:55:28.073Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPDCHlC6LN3gc92","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:55:31.729Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPDCHlC6LN3gc92","stage":"fixing","result":"local branch reset to base","durationMs":3656}
+{"ts":"2026-12-19T11:55:33.465Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPDCHlC6LN3gc92","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:55:33.482Z","agent":"crew","event":"stage","issueKey":"AaKMxUPDCHlC6LN3gc92","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":5413}
+{"ts":"2026-12-19T11:55:33.482Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPDCHlC6LN3gc92","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5414}
+{"ts":"2026-12-19T11:55:33.676Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPDCHlC6LN3gc94","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:55:37.582Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPDCHlC6LN3gc94","stage":"fixing","result":"branch created","durationMs":3907}
+{"ts":"2026-12-19T11:55:39.194Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPDCHlC6LN3gc94","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:55:39.206Z","agent":"crew","event":"retry","issueKey":"AaKMxUPDCHlC6LN3gc94","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5532}
+{"ts":"2026-12-19T11:55:39.206Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPDCHlC6LN3gc94","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5533}
+{"ts":"2026-12-19T11:55:39.210Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPDCHlC6LN3gc94","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:55:43.007Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPDCHlC6LN3gc94","stage":"fixing","result":"local branch reset to base","durationMs":3798}
+{"ts":"2026-12-19T11:55:46.458Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPDCHlC6LN3gc94","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:55:46.497Z","agent":"crew","event":"retry","issueKey":"AaKMxUPDCHlC6LN3gc94","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":7287}
+{"ts":"2026-12-19T11:55:46.498Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPDCHlC6LN3gc94","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":7291}
+{"ts":"2026-12-19T11:55:46.509Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPDCHlC6LN3gc94","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:55:53.286Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPDCHlC6LN3gc94","stage":"fixing","result":"local branch reset to base","durationMs":6779}
+{"ts":"2026-12-19T11:55:55.539Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPDCHlC6LN3gc94","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:55:55.558Z","agent":"crew","event":"stage","issueKey":"AaKMxUPDCHlC6LN3gc94","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":9057}
+{"ts":"2026-12-19T11:55:55.559Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPDCHlC6LN3gc94","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":9060}
+{"ts":"2026-12-19T11:55:55.847Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPMCHlC6LN3gc-A","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:56:00.167Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPMCHlC6LN3gc-A","stage":"fixing","result":"branch created","durationMs":4321}
+{"ts":"2026-12-19T11:56:01.955Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPMCHlC6LN3gc-A","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:56:01.973Z","agent":"crew","event":"retry","issueKey":"AaKMxUPMCHlC6LN3gc-A","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6128}
+{"ts":"2026-12-19T11:56:01.973Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPMCHlC6LN3gc-A","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6129}
+{"ts":"2026-12-19T11:56:01.977Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPMCHlC6LN3gc-A","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:56:06.355Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPMCHlC6LN3gc-A","stage":"fixing","result":"local branch reset to base","durationMs":4379}
+{"ts":"2026-12-19T11:56:08.823Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPMCHlC6LN3gc-A","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:56:08.865Z","agent":"crew","event":"retry","issueKey":"AaKMxUPMCHlC6LN3gc-A","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6889}
+{"ts":"2026-12-19T11:56:08.865Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPMCHlC6LN3gc-A","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6892}
+{"ts":"2026-12-19T11:56:08.875Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPMCHlC6LN3gc-A","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:56:13.861Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPMCHlC6LN3gc-A","stage":"fixing","result":"local branch reset to base","durationMs":4988}
+{"ts":"2026-12-19T11:56:15.896Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPMCHlC6LN3gc-A","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:56:15.914Z","agent":"crew","event":"stage","issueKey":"AaKMxUPMCHlC6LN3gc-A","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":7047}
+{"ts":"2026-12-19T11:56:15.915Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPMCHlC6LN3gc-A","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":7049}
+{"ts":"2026-12-19T11:56:16.198Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPMCHlC6LN3gc-B","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:56:20.509Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPMCHlC6LN3gc-B","stage":"fixing","result":"branch created","durationMs":4313}
+{"ts":"2026-12-19T11:56:22.531Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPMCHlC6LN3gc-B","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:56:22.557Z","agent":"crew","event":"retry","issueKey":"AaKMxUPMCHlC6LN3gc-B","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6363}
+{"ts":"2026-12-19T11:56:22.557Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPMCHlC6LN3gc-B","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6364}
+{"ts":"2026-12-19T11:56:22.560Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPMCHlC6LN3gc-B","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:56:27.033Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPMCHlC6LN3gc-B","stage":"fixing","result":"local branch reset to base","durationMs":4473}
+{"ts":"2026-12-19T11:56:29.247Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPMCHlC6LN3gc-B","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:56:29.268Z","agent":"crew","event":"retry","issueKey":"AaKMxUPMCHlC6LN3gc-B","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6708}
+{"ts":"2026-12-19T11:56:29.269Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPMCHlC6LN3gc-B","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6711}
+{"ts":"2026-12-19T11:56:29.278Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPMCHlC6LN3gc-B","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:56:34.365Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPMCHlC6LN3gc-B","stage":"fixing","result":"local branch reset to base","durationMs":5089}
+{"ts":"2026-12-19T11:56:36.552Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPMCHlC6LN3gc-B","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:56:36.583Z","agent":"crew","event":"stage","issueKey":"AaKMxUPMCHlC6LN3gc-B","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":7311}
+{"ts":"2026-12-19T11:56:36.584Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPMCHlC6LN3gc-B","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":7314}
+{"ts":"2026-12-19T11:56:36.785Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPMCHlC6LN3gc-C","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:56:40.723Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPMCHlC6LN3gc-C","stage":"fixing","result":"branch created","durationMs":3939}
+{"ts":"2026-12-19T11:56:42.590Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPMCHlC6LN3gc-C","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:56:42.614Z","agent":"crew","event":"retry","issueKey":"AaKMxUPMCHlC6LN3gc-C","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5833}
+{"ts":"2026-12-19T11:56:42.615Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPMCHlC6LN3gc-C","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5836}
+{"ts":"2026-12-19T11:56:42.624Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPMCHlC6LN3gc-C","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:56:46.536Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPMCHlC6LN3gc-C","stage":"fixing","result":"local branch reset to base","durationMs":3913}
+{"ts":"2026-12-19T11:56:48.412Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPMCHlC6LN3gc-C","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:56:48.456Z","agent":"crew","event":"retry","issueKey":"AaKMxUPMCHlC6LN3gc-C","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5835}
+{"ts":"2026-12-19T11:56:48.458Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPMCHlC6LN3gc-C","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5842}
+{"ts":"2026-12-19T11:56:48.476Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPMCHlC6LN3gc-C","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:56:52.626Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPMCHlC6LN3gc-C","stage":"fixing","result":"local branch reset to base","durationMs":4153}
+{"ts":"2026-12-19T11:56:54.421Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPMCHlC6LN3gc-C","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:56:54.449Z","agent":"crew","event":"stage","issueKey":"AaKMxUPMCHlC6LN3gc-C","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":5985}
+{"ts":"2026-12-19T11:56:54.450Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPMCHlC6LN3gc-C","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5988}
+{"ts":"2026-12-19T11:56:54.642Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPMCHlC6LN3gc-E","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:56:58.556Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPMCHlC6LN3gc-E","stage":"fixing","result":"branch created","durationMs":3915}
+{"ts":"2026-12-19T11:57:00.383Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPMCHlC6LN3gc-E","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:57:00.405Z","agent":"crew","event":"retry","issueKey":"AaKMxUPMCHlC6LN3gc-E","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5764}
+{"ts":"2026-12-19T11:57:00.406Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPMCHlC6LN3gc-E","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5767}
+{"ts":"2026-12-19T11:57:00.412Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPMCHlC6LN3gc-E","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:57:04.312Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPMCHlC6LN3gc-E","stage":"fixing","result":"local branch reset to base","durationMs":3901}
+{"ts":"2026-12-19T11:57:06.166Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPMCHlC6LN3gc-E","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:57:06.181Z","agent":"crew","event":"retry","issueKey":"AaKMxUPMCHlC6LN3gc-E","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5774}
+{"ts":"2026-12-19T11:57:06.181Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPMCHlC6LN3gc-E","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5775}
+{"ts":"2026-12-19T11:57:06.190Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPMCHlC6LN3gc-E","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:57:10.125Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPMCHlC6LN3gc-E","stage":"fixing","result":"local branch reset to base","durationMs":3937}
+{"ts":"2026-12-19T11:57:11.938Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPMCHlC6LN3gc-E","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:57:11.957Z","agent":"crew","event":"stage","issueKey":"AaKMxUPMCHlC6LN3gc-E","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":5773}
+{"ts":"2026-12-19T11:57:11.958Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPMCHlC6LN3gc-E","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5776}
+{"ts":"2026-12-19T11:57:12.177Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPBCHlC6LN3gc90","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:57:16.236Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPBCHlC6LN3gc90","stage":"fixing","result":"branch created","durationMs":4060}
+{"ts":"2026-12-19T11:57:18.004Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPBCHlC6LN3gc90","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:57:18.036Z","agent":"crew","event":"retry","issueKey":"AaKMxUPBCHlC6LN3gc90","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5862}
+{"ts":"2026-12-19T11:57:18.037Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPBCHlC6LN3gc90","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5865}
+{"ts":"2026-12-19T11:57:18.042Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPBCHlC6LN3gc90","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:57:22.181Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPBCHlC6LN3gc90","stage":"fixing","result":"local branch reset to base","durationMs":4140}
+{"ts":"2026-12-19T11:57:24.044Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPBCHlC6LN3gc90","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:57:24.063Z","agent":"crew","event":"retry","issueKey":"AaKMxUPBCHlC6LN3gc90","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6024}
+{"ts":"2026-12-19T11:57:24.064Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPBCHlC6LN3gc90","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6027}
+{"ts":"2026-12-19T11:57:24.073Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPBCHlC6LN3gc90","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:57:28.012Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPBCHlC6LN3gc90","stage":"fixing","result":"local branch reset to base","durationMs":3940}
+{"ts":"2026-12-19T11:57:29.762Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPBCHlC6LN3gc90","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:57:29.789Z","agent":"crew","event":"stage","issueKey":"AaKMxUPBCHlC6LN3gc90","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":5722}
+{"ts":"2026-12-19T11:57:29.790Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPBCHlC6LN3gc90","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5725}
+{"ts":"2026-12-19T11:57:29.975Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQ3CHlC6LN3gc-r","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:57:33.935Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQ3CHlC6LN3gc-r","stage":"fixing","result":"branch created","durationMs":3961}
+{"ts":"2026-12-19T11:57:35.763Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQ3CHlC6LN3gc-r","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:57:35.792Z","agent":"crew","event":"retry","issueKey":"AaKMxUQ3CHlC6LN3gc-r","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5819}
+{"ts":"2026-12-19T11:57:35.793Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQ3CHlC6LN3gc-r","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5822}
+{"ts":"2026-12-19T11:57:35.799Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQ3CHlC6LN3gc-r","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:57:40.178Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQ3CHlC6LN3gc-r","stage":"fixing","result":"local branch reset to base","durationMs":4381}
+{"ts":"2026-12-19T11:57:42.382Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQ3CHlC6LN3gc-r","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:57:42.408Z","agent":"crew","event":"retry","issueKey":"AaKMxUQ3CHlC6LN3gc-r","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6612}
+{"ts":"2026-12-19T11:57:42.409Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQ3CHlC6LN3gc-r","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6615}
+{"ts":"2026-12-19T11:57:42.417Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQ3CHlC6LN3gc-r","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:57:46.687Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQ3CHlC6LN3gc-r","stage":"fixing","result":"local branch reset to base","durationMs":4272}
+{"ts":"2026-12-19T11:57:48.804Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQ3CHlC6LN3gc-r","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:57:48.837Z","agent":"crew","event":"stage","issueKey":"AaKMxUQ3CHlC6LN3gc-r","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":6425}
+{"ts":"2026-12-19T11:57:48.838Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQ3CHlC6LN3gc-r","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6428}
+{"ts":"2026-12-19T11:57:49.065Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQ3CHlC6LN3gc-s","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:57:53.097Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQ3CHlC6LN3gc-s","stage":"fixing","result":"branch created","durationMs":4034}
+{"ts":"2026-12-19T11:57:55.002Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQ3CHlC6LN3gc-s","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:57:55.032Z","agent":"crew","event":"retry","issueKey":"AaKMxUQ3CHlC6LN3gc-s","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5969}
+{"ts":"2026-12-19T11:57:55.033Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQ3CHlC6LN3gc-s","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5973}
+{"ts":"2026-12-19T11:57:55.038Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQ3CHlC6LN3gc-s","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:57:58.998Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQ3CHlC6LN3gc-s","stage":"fixing","result":"local branch reset to base","durationMs":3961}
+{"ts":"2026-12-19T11:58:00.744Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQ3CHlC6LN3gc-s","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:58:00.769Z","agent":"crew","event":"retry","issueKey":"AaKMxUQ3CHlC6LN3gc-s","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5733}
+{"ts":"2026-12-19T11:58:00.770Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQ3CHlC6LN3gc-s","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5736}
+{"ts":"2026-12-19T11:58:00.778Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQ3CHlC6LN3gc-s","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:58:04.809Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQ3CHlC6LN3gc-s","stage":"fixing","result":"local branch reset to base","durationMs":4033}
+{"ts":"2026-12-19T11:58:06.481Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQ3CHlC6LN3gc-s","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:58:06.510Z","agent":"crew","event":"stage","issueKey":"AaKMxUQ3CHlC6LN3gc-s","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":5737}
+{"ts":"2026-12-19T11:58:06.511Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQ3CHlC6LN3gc-s","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5740}
+{"ts":"2026-12-19T11:58:06.717Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQrCHlC6LN3gc-k","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:58:10.638Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQrCHlC6LN3gc-k","stage":"fixing","result":"branch created","durationMs":3922}
+{"ts":"2026-12-19T11:58:12.485Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQrCHlC6LN3gc-k","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:58:12.520Z","agent":"crew","event":"retry","issueKey":"AaKMxUQrCHlC6LN3gc-k","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5804}
+{"ts":"2026-12-19T11:58:12.521Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQrCHlC6LN3gc-k","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5808}
+{"ts":"2026-12-19T11:58:12.527Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQrCHlC6LN3gc-k","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:58:16.362Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQrCHlC6LN3gc-k","stage":"fixing","result":"local branch reset to base","durationMs":3837}
+{"ts":"2026-12-19T11:58:18.134Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQrCHlC6LN3gc-k","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:58:18.165Z","agent":"crew","event":"retry","issueKey":"AaKMxUQrCHlC6LN3gc-k","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5640}
+{"ts":"2026-12-19T11:58:18.166Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQrCHlC6LN3gc-k","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5644}
+{"ts":"2026-12-19T11:58:18.174Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQrCHlC6LN3gc-k","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:58:22.122Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQrCHlC6LN3gc-k","stage":"fixing","result":"local branch reset to base","durationMs":3949}
+{"ts":"2026-12-19T11:58:24.025Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQrCHlC6LN3gc-k","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:58:24.058Z","agent":"crew","event":"stage","issueKey":"AaKMxUQrCHlC6LN3gc-k","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":5889}
+{"ts":"2026-12-19T11:58:24.059Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQrCHlC6LN3gc-k","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5892}
+{"ts":"2026-12-19T11:58:24.271Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQWCHlC6LN3gc-Z","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:58:28.334Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQWCHlC6LN3gc-Z","stage":"fixing","result":"branch created","durationMs":4066}
+{"ts":"2026-12-19T11:58:30.376Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQWCHlC6LN3gc-Z","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:58:30.408Z","agent":"crew","event":"retry","issueKey":"AaKMxUQWCHlC6LN3gc-Z","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6139}
+{"ts":"2026-12-19T11:58:30.410Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQWCHlC6LN3gc-Z","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6144}
+{"ts":"2026-12-19T11:58:30.422Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQWCHlC6LN3gc-Z","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:58:34.451Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQWCHlC6LN3gc-Z","stage":"fixing","result":"local branch reset to base","durationMs":4031}
+{"ts":"2026-12-19T11:58:36.348Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQWCHlC6LN3gc-Z","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:58:36.365Z","agent":"crew","event":"retry","issueKey":"AaKMxUQWCHlC6LN3gc-Z","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5951}
+{"ts":"2026-12-19T11:58:36.365Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQWCHlC6LN3gc-Z","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5952}
+{"ts":"2026-12-19T11:58:36.370Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQWCHlC6LN3gc-Z","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:58:40.285Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQWCHlC6LN3gc-Z","stage":"fixing","result":"local branch reset to base","durationMs":3916}
+{"ts":"2026-12-19T11:58:42.093Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQWCHlC6LN3gc-Z","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:58:42.121Z","agent":"crew","event":"stage","issueKey":"AaKMxUQWCHlC6LN3gc-Z","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":5753}
+{"ts":"2026-12-19T11:58:42.122Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQWCHlC6LN3gc-Z","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5756}
+{"ts":"2026-12-19T11:58:42.299Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQWCHlC6LN3gc-a","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:58:46.362Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQWCHlC6LN3gc-a","stage":"fixing","result":"branch created","durationMs":4065}
+{"ts":"2026-12-19T11:58:48.672Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQWCHlC6LN3gc-a","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T11:58:48.696Z","agent":"crew","event":"retry","issueKey":"AaKMxUQWCHlC6LN3gc-a","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6402}
+{"ts":"2026-12-19T11:58:48.697Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQWCHlC6LN3gc-a","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":6404}
+{"ts":"2026-12-19T11:58:48.703Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQWCHlC6LN3gc-a","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:58:53.943Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQWCHlC6LN3gc-a","stage":"fixing","result":"local branch reset to base","durationMs":5242}
+{"ts":"2026-12-19T11:58:55.793Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQWCHlC6LN3gc-a","stage":"fixing","result":"attempt 2"}
+{"ts":"2026-12-19T11:58:55.816Z","agent":"crew","event":"retry","issueKey":"AaKMxUQWCHlC6LN3gc-a","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":7117}
+{"ts":"2026-12-19T11:58:55.817Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQWCHlC6LN3gc-a","stage":"queued","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":7119}
+{"ts":"2026-12-19T11:58:55.824Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQWCHlC6LN3gc-a","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:58:59.765Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQWCHlC6LN3gc-a","stage":"fixing","result":"local branch reset to base","durationMs":3943}
+{"ts":"2026-12-19T11:59:01.661Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQWCHlC6LN3gc-a","stage":"fixing","result":"attempt 3"}
+{"ts":"2026-12-19T11:59:01.685Z","agent":"crew","event":"stage","issueKey":"AaKMxUQWCHlC6LN3gc-a","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json. (after 3 attempts)","durationMs":5865}
+{"ts":"2026-12-19T11:59:01.686Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQWCHlC6LN3gc-a","stage":"needs_human","result":"fix failed: Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.","durationMs":5868}
+{"ts":"2026-12-19T11:59:01.957Z","agent":"crew","event":"cycle_end","result":"fetched 63, queued 50, processed 50","durationMs":1059952}
+{"ts":"2026-12-19T11:59:01.976Z","agent":"reporter","event":"report_written","result":"D:\\AgenticAI\\night-medic\\runs\\morning-report-2026-12-19-dry-run.md"}
+{"ts":"2026-12-19T11:59:01.977Z","agent":"crew","event":"shutdown","result":"finished"}
+{"ts":"2026-12-19T12:49:14.178Z","agent":"crew","event":"process_start","result":"dry-run","detail":"pid 17332"}
+{"ts":"2026-12-19T12:49:14.560Z","agent":"crew","event":"warning","result":"session store","detail":"subagent session store at D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json was unreadable (Invalid subagent session record at index 0 in D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.); backed up to D:\\AgenticAI\\night-medic\\state\\dry-run\\subagent-sessions.json.bak-2026-12-19T12-49-14-560Z and starting fresh"}
+{"ts":"2026-12-19T12:49:15.528Z","agent":"scout","event":"fetch_issues","result":"63 open","durationMs":914}
+{"ts":"2026-12-19T12:49:15.575Z","agent":"triage","event":"triage","result":"queued 0; skipped {\"already_processed\":50,\"not_single_file\":5,\"severity\":8}"}
+{"ts":"2026-12-19T12:49:15.661Z","agent":"crew","event":"cycle_end","result":"fetched 63, queued 0, processed 0","durationMs":1073}
+{"ts":"2026-12-19T12:49:15.688Z","agent":"reporter","event":"report_written","result":"D:\\AgenticAI\\night-medic\\runs\\morning-report-2026-12-19-dry-run.md"}
+{"ts":"2026-12-19T12:49:15.689Z","agent":"crew","event":"shutdown","result":"finished"}
+{"ts":"2026-12-19T12:50:57.943Z","agent":"crew","event":"requeued","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"queued","result":"was needs_human because of an infrastructure error"}
+{"ts":"2026-12-19T12:51:35.589Z","agent":"crew","event":"process_start","result":"dry-run","detail":"pid 21968"}
+{"ts":"2026-12-19T12:51:36.078Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T12:51:36.110Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T12:51:37.317Z","agent":"crew","event":"cycle_paused","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"fixing","result":"paused: infrastructure error","detail":"git checkout failed (exit 128): fatal: Unable to create 'D:/AgenticAI/JanVaani/.git/index.lock': Permission denied"}
+{"ts":"2026-12-19T12:51:37.500Z","agent":"reporter","event":"report_written","result":"D:\\AgenticAI\\night-medic\\runs\\morning-report-2026-12-19-dry-run.md"}
+{"ts":"2026-12-19T12:51:37.500Z","agent":"crew","event":"shutdown","result":"finished"}
+{"ts":"2026-12-19T12:52:00.499Z","agent":"crew","event":"process_start","result":"dry-run","detail":"pid 7060"}
+{"ts":"2026-12-19T12:52:00.910Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"fixing","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T12:52:00.918Z","agent":"crew","event":"resume","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"fixing","result":"from checkpoint failed at step 1; next: re-run interrupted step"}
+{"ts":"2026-12-19T12:52:06.026Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"fixing","result":"local branch reset to base","durationMs":5074}
+{"ts":"2026-12-19T12:52:08.085Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T12:53:24.377Z","agent":"fixer","event":"tirion_finish","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"fixing","result":"succeeded (exit 0)","durationMs":76260}
+{"ts":"2026-12-19T12:53:24.380Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"fixed","result":"ok","durationMs":76260}
+{"ts":"2026-12-19T12:53:24.389Z","agent":"gatekeeper","event":"stage","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"checking"}
+{"ts":"2026-12-19T12:53:25.149Z","agent":"gatekeeper","event":"checks_passed","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"checking","result":"0 check(s)","durationMs":761}
+{"ts":"2026-12-19T12:53:27.211Z","agent":"gatekeeper","event":"commit","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"checking","result":"ok"}
+{"ts":"2026-12-19T12:53:27.213Z","agent":"gatekeeper","event":"dry_run_stop","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"checking","result":"would push and open PR","durationMs":2058}
+{"ts":"2026-12-19T12:53:27.225Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"checking","result":"succeeded","durationMs":86309}
+{"ts":"2026-12-19T12:53:27.486Z","agent":"reporter","event":"report_written","result":"D:\\AgenticAI\\night-medic\\runs\\morning-report-2026-12-19-dry-run.md"}
+{"ts":"2026-12-19T12:53:27.487Z","agent":"crew","event":"shutdown","result":"finished"}
+{"ts":"2026-12-19T13:36:13.063Z","agent":"crew","event":"process_start","result":"dry-run","detail":"pid 10412"}
+{"ts":"2026-12-19T13:36:14.114Z","agent":"scout","event":"fetch_issues","result":"63 open","durationMs":690}
+{"ts":"2026-12-19T13:36:14.126Z","agent":"triage","event":"triage","result":"queued 0; skipped {\"already_processed\":50,\"not_single_file\":5,\"severity\":8}"}
+{"ts":"2026-12-19T13:36:14.150Z","agent":"crew","event":"cycle_end","result":"fetched 63, queued 0, processed 0","durationMs":742}
+{"ts":"2026-12-19T13:36:14.179Z","agent":"reporter","event":"report_written","result":"D:\\AgenticAI\\night-medic\\runs\\morning-report-2026-12-19-dry-run.md"}
+{"ts":"2026-12-19T13:36:14.180Z","agent":"crew","event":"shutdown","result":"finished"}
+{"ts":"2026-12-19T13:38:40.992Z","agent":"crew","event":"process_start","result":"dry-run","detail":"pid 25128"}
+{"ts":"2026-12-19T13:38:42.079Z","agent":"scout","event":"fetch_issues","result":"63 open","durationMs":681}
+{"ts":"2026-12-19T13:38:42.088Z","agent":"triage","event":"stage","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"queued","result":"MAJOR python:S5850"}
+{"ts":"2026-12-19T13:38:42.089Z","agent":"triage","event":"stage","issueKey":"AaKMxUQ9CHlC6LN3gc-t","stage":"queued","result":"MAJOR typescript:S8786"}
+{"ts":"2026-12-19T13:38:42.090Z","agent":"triage","event":"stage","issueKey":"AaKMxUQ9CHlC6LN3gc-u","stage":"queued","result":"MAJOR typescript:S8786"}
+{"ts":"2026-12-19T13:38:42.091Z","agent":"triage","event":"stage","issueKey":"AaKMxURCCHlC6LN3gc-y","stage":"queued","result":"MAJOR typescript:S8786"}
+{"ts":"2026-12-19T13:38:42.094Z","agent":"triage","event":"stage","issueKey":"AaKMxUQbCHlC6LN3gc-c","stage":"queued","result":"MAJOR typescript:S9011"}
+{"ts":"2026-12-19T13:38:42.095Z","agent":"triage","event":"stage","issueKey":"AaKMxURACHlC6LN3gc-v","stage":"queued","result":"MAJOR typescript:S6671"}
+{"ts":"2026-12-19T13:38:42.096Z","agent":"triage","event":"stage","issueKey":"AaKMxUPrCHlC6LN3gc-O","stage":"queued","result":"MAJOR python:S8786"}
+{"ts":"2026-12-19T13:38:42.098Z","agent":"triage","event":"stage","issueKey":"AaKMxUNFCHlC6LN3gc9z","stage":"queued","result":"MINOR python:S5332"}
+{"ts":"2026-12-19T13:38:42.100Z","agent":"triage","event":"stage","issueKey":"AaKMxUPlCHlC6LN3gc-L","stage":"queued","result":"MAJOR python:S8786"}
+{"ts":"2026-12-19T13:38:42.101Z","agent":"triage","event":"stage","issueKey":"AaKMxUQjCHlC6LN3gc-h","stage":"queued","result":"MINOR typescript:S5332"}
+{"ts":"2026-12-19T13:38:42.102Z","agent":"triage","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc95","stage":"queued","result":"MAJOR python:S8786"}
+{"ts":"2026-12-19T13:38:42.102Z","agent":"triage","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc96","stage":"queued","result":"MAJOR python:S8786"}
+{"ts":"2026-12-19T13:38:42.103Z","agent":"triage","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc97","stage":"queued","result":"MAJOR python:S8786"}
+{"ts":"2026-12-19T13:38:42.105Z","agent":"triage","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc98","stage":"queued","result":"MAJOR python:S8786"}
+{"ts":"2026-12-19T13:38:42.106Z","agent":"triage","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc99","stage":"queued","result":"MAJOR python:S8786"}
+{"ts":"2026-12-19T13:38:42.107Z","agent":"triage","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc9-","stage":"queued","result":"MAJOR python:S5850"}
+{"ts":"2026-12-19T13:38:42.108Z","agent":"triage","event":"stage","issueKey":"AaKMxUPICHlC6LN3gc9_","stage":"queued","result":"MAJOR python:S8786"}
+{"ts":"2026-12-19T13:38:42.109Z","agent":"triage","event":"stage","issueKey":"AaKMxUPlCHlC6LN3gc-M","stage":"queued","result":"MAJOR python:S8786"}
+{"ts":"2026-12-19T13:38:42.110Z","agent":"triage","event":"stage","issueKey":"AaKMxUPlCHlC6LN3gc-N","stage":"queued","result":"MAJOR python:S8786"}
+{"ts":"2026-12-19T13:38:42.111Z","agent":"triage","event":"stage","issueKey":"AaKMxUQ0CHlC6LN3gc-n","stage":"queued","result":"MINOR shell:S5332"}
+{"ts":"2026-12-19T13:38:42.114Z","agent":"triage","event":"stage","issueKey":"AaKMxUQRCHlC6LN3gc-U","stage":"queued","result":"MINOR typescript:S7773"}
+{"ts":"2026-12-19T13:38:42.115Z","agent":"triage","event":"stage","issueKey":"AaKMxUQbCHlC6LN3gc-b","stage":"queued","result":"MAJOR typescript:S9011"}
+{"ts":"2026-12-19T13:38:42.117Z","agent":"triage","event":"stage","issueKey":"AaKMxUQhCHlC6LN3gc-d","stage":"queued","result":"MAJOR typescript:S9011"}
+{"ts":"2026-12-19T13:38:42.118Z","agent":"triage","event":"stage","issueKey":"AaKMxUQhCHlC6LN3gc-e","stage":"queued","result":"MAJOR typescript:S8786"}
+{"ts":"2026-12-19T13:38:42.119Z","agent":"triage","event":"stage","issueKey":"AaKMxUQhCHlC6LN3gc-f","stage":"queued","result":"MAJOR typescript:S9011"}
+{"ts":"2026-12-19T13:38:42.120Z","agent":"triage","event":"stage","issueKey":"AaKMxUQhCHlC6LN3gc-g","stage":"queued","result":"MAJOR typescript:S9011"}
+{"ts":"2026-12-19T13:38:42.121Z","agent":"triage","event":"stage","issueKey":"AaKMxUQoCHlC6LN3gc-j","stage":"queued","result":"MAJOR typescript:S9011"}
+{"ts":"2026-12-19T13:38:42.122Z","agent":"triage","event":"stage","issueKey":"AaKMxUQTCHlC6LN3gc-V","stage":"queued","result":"MAJOR typescript:S8786"}
+{"ts":"2026-12-19T13:38:42.124Z","agent":"triage","event":"stage","issueKey":"AaKMxUQ2CHlC6LN3gc-p","stage":"queued","result":"MAJOR javascript:S9383"}
+{"ts":"2026-12-19T13:38:42.126Z","agent":"triage","event":"stage","issueKey":"AaKMxUQ2CHlC6LN3gc-q","stage":"queued","result":"MAJOR javascript:S9383"}
+{"ts":"2026-12-19T13:38:42.127Z","agent":"triage","event":"stage","issueKey":"AaKMxUQrCHlC6LN3gc-l","stage":"queued","result":"MAJOR typescript:S9011"}
+{"ts":"2026-12-19T13:38:42.128Z","agent":"triage","event":"stage","issueKey":"AaKMxUQnCHlC6LN3gc-i","stage":"queued","result":"MAJOR typescript:S9011"}
+{"ts":"2026-12-19T13:38:42.129Z","agent":"triage","event":"stage","issueKey":"AaKMxUQNCHlC6LN3gc-Q","stage":"queued","result":"MINOR docker:S6471"}
+{"ts":"2026-12-19T13:38:42.130Z","agent":"triage","event":"stage","issueKey":"AaKMxUQNCHlC6LN3gc-R","stage":"queued","result":"MAJOR docker:S8541"}
+{"ts":"2026-12-19T13:38:42.131Z","agent":"triage","event":"stage","issueKey":"AaKMxUQNCHlC6LN3gc-S","stage":"queued","result":"MAJOR docker:S8544"}
+{"ts":"2026-12-19T13:38:42.132Z","agent":"triage","event":"stage","issueKey":"AaKMxUPhCHlC6LN3gc-J","stage":"queued","result":"MAJOR python:S2068"}
+{"ts":"2026-12-19T13:38:42.133Z","agent":"triage","event":"stage","issueKey":"AaKMxUPiCHlC6LN3gc-K","stage":"queued","result":"MAJOR python:S2068"}
+{"ts":"2026-12-19T13:38:42.134Z","agent":"triage","event":"stage","issueKey":"AaKMxUPDCHlC6LN3gc93","stage":"queued","result":"MAJOR pythonsecurity:S8707"}
+{"ts":"2026-12-19T13:38:42.135Z","agent":"triage","event":"stage","issueKey":"AaKMxUPDCHlC6LN3gc92","stage":"queued","result":"MAJOR pythonsecurity:S8707"}
+{"ts":"2026-12-19T13:38:42.136Z","agent":"triage","event":"stage","issueKey":"AaKMxUPDCHlC6LN3gc94","stage":"queued","result":"MAJOR pythonsecurity:S8707"}
+{"ts":"2026-12-19T13:38:42.137Z","agent":"triage","event":"stage","issueKey":"AaKMxUPMCHlC6LN3gc-A","stage":"queued","result":"MAJOR python:S8786"}
+{"ts":"2026-12-19T13:38:42.140Z","agent":"triage","event":"stage","issueKey":"AaKMxUPMCHlC6LN3gc-B","stage":"queued","result":"MAJOR python:S8786"}
+{"ts":"2026-12-19T13:38:42.142Z","agent":"triage","event":"stage","issueKey":"AaKMxUPMCHlC6LN3gc-C","stage":"queued","result":"MAJOR python:S8786"}
+{"ts":"2026-12-19T13:38:42.143Z","agent":"triage","event":"stage","issueKey":"AaKMxUPMCHlC6LN3gc-E","stage":"queued","result":"MAJOR pythonsecurity:S8707"}
+{"ts":"2026-12-19T13:38:42.144Z","agent":"triage","event":"stage","issueKey":"AaKMxUPBCHlC6LN3gc90","stage":"queued","result":"MAJOR python:S8786"}
+{"ts":"2026-12-19T13:38:42.145Z","agent":"triage","event":"stage","issueKey":"AaKMxUQ3CHlC6LN3gc-r","stage":"queued","result":"MAJOR docker:S6505"}
+{"ts":"2026-12-19T13:38:42.146Z","agent":"triage","event":"stage","issueKey":"AaKMxUQ3CHlC6LN3gc-s","stage":"queued","result":"MINOR docker:S6471"}
+{"ts":"2026-12-19T13:38:42.147Z","agent":"triage","event":"stage","issueKey":"AaKMxUQrCHlC6LN3gc-k","stage":"queued","result":"MAJOR typescript:S9379"}
+{"ts":"2026-12-19T13:38:42.148Z","agent":"triage","event":"stage","issueKey":"AaKMxUQWCHlC6LN3gc-Z","stage":"queued","result":"MAJOR typescript:S6671"}
+{"ts":"2026-12-19T13:38:42.149Z","agent":"triage","event":"stage","issueKey":"AaKMxUQWCHlC6LN3gc-a","stage":"queued","result":"MAJOR typescript:S6671"}
+{"ts":"2026-12-19T13:38:42.149Z","agent":"triage","event":"triage","result":"queued 50; skipped {\"not_single_file\":5,\"severity\":8}"}
+{"ts":"2026-12-19T13:38:42.179Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T13:38:45.663Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"fixing","result":"branch created","durationMs":3485}
+{"ts":"2026-12-19T13:38:46.982Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T13:40:25.054Z","agent":"fixer","event":"tirion_finish","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"fixing","result":"succeeded (exit 0)","durationMs":98048}
+{"ts":"2026-12-19T13:40:25.057Z","agent":"fixer","event":"stage","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"fixed","result":"ok","durationMs":98048}
+{"ts":"2026-12-19T13:40:25.064Z","agent":"gatekeeper","event":"stage","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"checking"}
+{"ts":"2026-12-19T13:40:25.908Z","agent":"gatekeeper","event":"checks_passed","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"checking","result":"0 check(s)","durationMs":845}
+{"ts":"2026-12-19T13:40:28.586Z","agent":"gatekeeper","event":"commit","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"checking","result":"ok"}
+{"ts":"2026-12-19T13:40:28.588Z","agent":"gatekeeper","event":"dry_run_stop","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"checking","result":"would push and open PR","durationMs":2676}
+{"ts":"2026-12-19T13:40:28.600Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUPBCHlC6LN3gc91","stage":"checking","result":"succeeded","durationMs":106426}
+{"ts":"2026-12-19T13:40:28.876Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQ9CHlC6LN3gc-t","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T13:40:34.081Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQ9CHlC6LN3gc-t","stage":"fixing","result":"branch created","durationMs":5206}
+{"ts":"2026-12-19T13:40:36.247Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQ9CHlC6LN3gc-t","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T13:44:31.292Z","agent":"fixer","event":"tirion_finish","issueKey":"AaKMxUQ9CHlC6LN3gc-t","stage":"fixing","result":"succeeded (exit 0)","durationMs":235020}
+{"ts":"2026-12-19T13:44:31.297Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQ9CHlC6LN3gc-t","stage":"fixed","result":"ok","durationMs":235020}
+{"ts":"2026-12-19T13:44:31.306Z","agent":"gatekeeper","event":"stage","issueKey":"AaKMxUQ9CHlC6LN3gc-t","stage":"checking"}
+{"ts":"2026-12-19T13:45:14.774Z","agent":"gatekeeper","event":"check","issueKey":"AaKMxUQ9CHlC6LN3gc-t","stage":"checking","result":"pass","detail":"tsc --noEmit -p . (extensions/browser)"}
+{"ts":"2026-12-19T13:45:14.776Z","agent":"gatekeeper","event":"check","issueKey":"AaKMxUQ9CHlC6LN3gc-t","stage":"checking","result":"pass","detail":"npm test (extensions/browser)"}
+{"ts":"2026-12-19T13:45:14.779Z","agent":"gatekeeper","event":"checks_passed","issueKey":"AaKMxUQ9CHlC6LN3gc-t","stage":"checking","result":"2 check(s)","durationMs":43474}
+{"ts":"2026-12-19T13:45:16.733Z","agent":"gatekeeper","event":"commit","issueKey":"AaKMxUQ9CHlC6LN3gc-t","stage":"checking","result":"ok"}
+{"ts":"2026-12-19T13:45:16.736Z","agent":"gatekeeper","event":"dry_run_stop","issueKey":"AaKMxUQ9CHlC6LN3gc-t","stage":"checking","result":"would push and open PR","durationMs":1952}
+{"ts":"2026-12-19T13:45:16.756Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQ9CHlC6LN3gc-t","stage":"checking","result":"succeeded","durationMs":287884}
+{"ts":"2026-12-19T13:45:17.174Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQ9CHlC6LN3gc-u","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T13:45:25.287Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQ9CHlC6LN3gc-u","stage":"fixing","result":"branch created","durationMs":8115}
+{"ts":"2026-12-19T13:45:27.802Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQ9CHlC6LN3gc-u","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T13:50:54.769Z","agent":"fixer","event":"tirion_finish","issueKey":"AaKMxUQ9CHlC6LN3gc-u","stage":"fixing","result":"succeeded (exit 0)","durationMs":326920}
+{"ts":"2026-12-19T13:50:54.774Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQ9CHlC6LN3gc-u","stage":"fixed","result":"ok","durationMs":326920}
+{"ts":"2026-12-19T13:50:54.787Z","agent":"gatekeeper","event":"stage","issueKey":"AaKMxUQ9CHlC6LN3gc-u","stage":"checking"}
+{"ts":"2026-12-19T13:51:22.835Z","agent":"gatekeeper","event":"check","issueKey":"AaKMxUQ9CHlC6LN3gc-u","stage":"checking","result":"pass","detail":"tsc --noEmit -p . (extensions/browser)"}
+{"ts":"2026-12-19T13:51:22.835Z","agent":"gatekeeper","event":"check","issueKey":"AaKMxUQ9CHlC6LN3gc-u","stage":"checking","result":"pass","detail":"npm test (extensions/browser)"}
+{"ts":"2026-12-19T13:51:22.837Z","agent":"gatekeeper","event":"checks_passed","issueKey":"AaKMxUQ9CHlC6LN3gc-u","stage":"checking","result":"2 check(s)","durationMs":28052}
+{"ts":"2026-12-19T13:51:24.204Z","agent":"gatekeeper","event":"commit","issueKey":"AaKMxUQ9CHlC6LN3gc-u","stage":"checking","result":"ok"}
+{"ts":"2026-12-19T13:51:24.206Z","agent":"gatekeeper","event":"dry_run_stop","issueKey":"AaKMxUQ9CHlC6LN3gc-u","stage":"checking","result":"would push and open PR","durationMs":1366}
+{"ts":"2026-12-19T13:51:24.213Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQ9CHlC6LN3gc-u","stage":"checking","result":"succeeded","durationMs":367046}
+{"ts":"2026-12-19T13:51:24.434Z","agent":"fixer","event":"stage","issueKey":"AaKMxURCCHlC6LN3gc-y","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T13:51:29.254Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxURCCHlC6LN3gc-y","stage":"fixing","result":"branch created","durationMs":4821}
+{"ts":"2026-12-19T13:51:30.885Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxURCCHlC6LN3gc-y","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T13:52:56.117Z","agent":"fixer","event":"tirion_finish","issueKey":"AaKMxURCCHlC6LN3gc-y","stage":"fixing","result":"succeeded (exit 0)","durationMs":85208}
+{"ts":"2026-12-19T13:52:56.120Z","agent":"fixer","event":"stage","issueKey":"AaKMxURCCHlC6LN3gc-y","stage":"fixed","result":"ok","durationMs":85208}
+{"ts":"2026-12-19T13:52:56.127Z","agent":"gatekeeper","event":"stage","issueKey":"AaKMxURCCHlC6LN3gc-y","stage":"checking"}
+{"ts":"2026-12-19T13:53:28.675Z","agent":"gatekeeper","event":"check","issueKey":"AaKMxURCCHlC6LN3gc-y","stage":"checking","result":"pass","detail":"tsc --noEmit -p . (extensions/browser)"}
+{"ts":"2026-12-19T13:53:28.676Z","agent":"gatekeeper","event":"check","issueKey":"AaKMxURCCHlC6LN3gc-y","stage":"checking","result":"pass","detail":"npm test (extensions/browser)"}
+{"ts":"2026-12-19T13:53:28.678Z","agent":"gatekeeper","event":"checks_passed","issueKey":"AaKMxURCCHlC6LN3gc-y","stage":"checking","result":"2 check(s)","durationMs":32553}
+{"ts":"2026-12-19T13:53:30.815Z","agent":"gatekeeper","event":"commit","issueKey":"AaKMxURCCHlC6LN3gc-y","stage":"checking","result":"ok"}
+{"ts":"2026-12-19T13:53:30.817Z","agent":"gatekeeper","event":"dry_run_stop","issueKey":"AaKMxURCCHlC6LN3gc-y","stage":"checking","result":"would push and open PR","durationMs":2136}
+{"ts":"2026-12-19T13:53:30.826Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxURCCHlC6LN3gc-y","stage":"checking","result":"succeeded","durationMs":126396}
+{"ts":"2026-12-19T13:53:31.173Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQbCHlC6LN3gc-c","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T13:53:37.493Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxUQbCHlC6LN3gc-c","stage":"fixing","result":"branch created","durationMs":6321}
+{"ts":"2026-12-19T13:53:39.763Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxUQbCHlC6LN3gc-c","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T13:55:50.697Z","agent":"fixer","event":"tirion_finish","issueKey":"AaKMxUQbCHlC6LN3gc-c","stage":"fixing","result":"succeeded (exit 0)","durationMs":130913}
+{"ts":"2026-12-19T13:55:50.700Z","agent":"fixer","event":"stage","issueKey":"AaKMxUQbCHlC6LN3gc-c","stage":"fixed","result":"ok","durationMs":130913}
+{"ts":"2026-12-19T13:55:50.705Z","agent":"gatekeeper","event":"stage","issueKey":"AaKMxUQbCHlC6LN3gc-c","stage":"checking"}
+{"ts":"2026-12-19T13:57:35.815Z","agent":"gatekeeper","event":"check","issueKey":"AaKMxUQbCHlC6LN3gc-c","stage":"checking","result":"pass","detail":"tsc --noEmit -p . (frontend)"}
+{"ts":"2026-12-19T13:57:35.815Z","agent":"gatekeeper","event":"check","issueKey":"AaKMxUQbCHlC6LN3gc-c","stage":"checking","result":"pass","detail":"npm test (frontend)"}
+{"ts":"2026-12-19T13:57:35.818Z","agent":"gatekeeper","event":"checks_passed","issueKey":"AaKMxUQbCHlC6LN3gc-c","stage":"checking","result":"2 check(s)","durationMs":105115}
+{"ts":"2026-12-19T13:57:37.336Z","agent":"gatekeeper","event":"commit","issueKey":"AaKMxUQbCHlC6LN3gc-c","stage":"checking","result":"ok"}
+{"ts":"2026-12-19T13:57:37.338Z","agent":"gatekeeper","event":"dry_run_stop","issueKey":"AaKMxUQbCHlC6LN3gc-c","stage":"checking","result":"would push and open PR","durationMs":1517}
+{"ts":"2026-12-19T13:57:37.350Z","agent":"crew","event":"attempt_end","issueKey":"AaKMxUQbCHlC6LN3gc-c","stage":"checking","result":"succeeded","durationMs":246182}
+{"ts":"2026-12-19T13:57:37.583Z","agent":"fixer","event":"stage","issueKey":"AaKMxURACHlC6LN3gc-v","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T13:57:43.003Z","agent":"fixer","event":"prepare_branch","issueKey":"AaKMxURACHlC6LN3gc-v","stage":"fixing","result":"branch created","durationMs":5421}
+{"ts":"2026-12-19T13:57:44.864Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxURACHlC6LN3gc-v","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T13:58:37.454Z","agent":"crew","event":"shutdown","result":"SIGINT"}
+{"ts":"2026-12-19T13:58:37.481Z","agent":"reporter","event":"report_written","result":"D:\\AgenticAI\\night-medic\\runs\\morning-report-2026-12-19-dry-run.md"}
+{"ts":"2026-12-19T13:59:07.268Z","agent":"crew","event":"process_start","result":"dry-run","detail":"pid 23056"}
+{"ts":"2026-12-19T13:59:07.880Z","agent":"crew","event":"crash_recovery","result":"1 stale Tirion session(s) marked failed"}
+{"ts":"2026-12-19T13:59:07.906Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxURACHlC6LN3gc-v","stage":"fixing","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.907Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUPrCHlC6LN3gc-O","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.908Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUNFCHlC6LN3gc9z","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.909Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUPlCHlC6LN3gc-L","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.911Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUQjCHlC6LN3gc-h","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.911Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUPICHlC6LN3gc95","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.912Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUPICHlC6LN3gc96","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.916Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUPICHlC6LN3gc97","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.917Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUPICHlC6LN3gc98","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.917Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUPICHlC6LN3gc99","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.918Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUPICHlC6LN3gc9-","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.918Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUPICHlC6LN3gc9_","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.919Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUPlCHlC6LN3gc-M","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.920Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUPlCHlC6LN3gc-N","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.922Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUQ0CHlC6LN3gc-n","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.923Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUQRCHlC6LN3gc-U","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.924Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUQbCHlC6LN3gc-b","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.924Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUQhCHlC6LN3gc-d","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.925Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUQhCHlC6LN3gc-e","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.925Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUQhCHlC6LN3gc-f","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.926Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUQhCHlC6LN3gc-g","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.926Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUQoCHlC6LN3gc-j","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.927Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUQTCHlC6LN3gc-V","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.928Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUQ2CHlC6LN3gc-p","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.929Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUQ2CHlC6LN3gc-q","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.930Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUQrCHlC6LN3gc-l","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.930Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUQnCHlC6LN3gc-i","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.931Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUQNCHlC6LN3gc-Q","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.932Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUQNCHlC6LN3gc-R","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.933Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUPhCHlC6LN3gc-J","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.933Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUQNCHlC6LN3gc-S","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.934Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUPiCHlC6LN3gc-K","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.934Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUPDCHlC6LN3gc93","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.935Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUPDCHlC6LN3gc92","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.936Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUPDCHlC6LN3gc94","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.938Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUPMCHlC6LN3gc-A","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.939Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUPMCHlC6LN3gc-B","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.940Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUPMCHlC6LN3gc-C","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.941Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUPBCHlC6LN3gc90","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.942Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUPMCHlC6LN3gc-E","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.943Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUQ3CHlC6LN3gc-r","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.945Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUQ3CHlC6LN3gc-s","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.948Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUQrCHlC6LN3gc-k","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.950Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUQWCHlC6LN3gc-Z","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.951Z","agent":"crew","event":"crash_recovery","issueKey":"AaKMxUQWCHlC6LN3gc-a","stage":"queued","result":"attempt 1 was interrupted"}
+{"ts":"2026-12-19T13:59:07.973Z","agent":"crew","event":"resume","issueKey":"AaKMxURACHlC6LN3gc-v","stage":"fixing","result":"from checkpoint after_superstep at step 1; next: fix"}
+{"ts":"2026-12-19T13:59:11.299Z","agent":"fixer","event":"tirion_start","issueKey":"AaKMxURACHlC6LN3gc-v","stage":"fixing","result":"attempt 1"}
+{"ts":"2026-12-19T14:00:48.450Z","agent":"fixer","event":"tirion_finish","issueKey":"AaKMxURACHlC6LN3gc-v","stage":"fixing","result":"succeeded (exit 0)","durationMs":97122}
+{"ts":"2026-12-19T14:00:48.453Z","agent":"fixer","event":"stage","issueKey":"AaKMxURACHlC6LN3gc-v","stage":"fixed","result":"ok","durationMs":97122}
+{"ts":"2026-12-19T14:00:48.464Z","agent":"gatekeeper","event":"stage","issueKey":"AaKMxURACHlC6LN3gc-v","stage":"checking"}
+{"ts":"2026-12-19T14:01:27.921Z","agent":"crew","event":"shutdown","result":"SIGINT"}
+{"ts":"2026-12-19T14:01:27.958Z","agent":"reporter","event":"report_written","result":"D:\\AgenticAI\\night-medic\\runs\\morning-report-2026-12-19-dry-run.md"}
