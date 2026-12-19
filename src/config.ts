@@ -1,0 +1,97 @@
+import { isAbsolute, resolve } from "node:path";
+
+/** Everything Night Medic reads from the environment (.env). Token values never leave this object except as auth headers. */
+export interface Config {
+  readonly sonarToken: string;
+  readonly githubToken: string;
+  readonly sonarProjectKey: string;
+  /** `owner/name` of the target GitHub repository. */
+  readonly targetRepo: string;
+  readonly targetRepoPath: string;
+  readonly baseBranch: string;
+  readonly sonarPrAnalysis: boolean;
+  readonly maxFixesPerNight: number;
+  readonly cycleMinutes: number;
+  /** Optional: Tirion executable (default `tirion`). */
+  readonly tirionBin: string;
+  /** Optional: Tirion `--access` value for the headless run (default `auto`). */
+  readonly tirionAccess: string;
+  /** Optional: extra environment variable names passed through to Tirion. */
+  readonly tirionPassEnv: readonly string[];
+  /** Optional: how long to wait for the SonarQube quality gate on a draft PR (default 60 minutes). */
+  readonly gateTimeoutMinutes: number;
+}
+
+export class ConfigError extends Error {
+  override readonly name = "ConfigError";
+}
+
+const REQUIRED = [
+  "SONAR_TOKEN",
+  "GITHUB_TOKEN",
+  "SONAR_PROJECT_KEY",
+  "TARGET_REPO",
+  "TARGET_REPO_PATH",
+  "BASE_BRANCH",
+  "SONAR_PR_ANALYSIS",
+  "MAX_FIXES_PER_NIGHT",
+  "CYCLE_MINUTES"
+] as const;
+
+type Env = Readonly<Record<string, string | undefined>>;
+
+/** Accepts `owner/name`, `https://github.com/owner/name(.git)` or `git@github.com:owner/name.git`. */
+export function parseRepo(value: string): string {
+  const trimmed = value.trim().replace(/\.git$/, "").replace(/\/+$/, "");
+  const match = /(?:github\.com[/:])?([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)$/.exec(trimmed);
+  if (!match) throw new ConfigError(`TARGET_REPO must look like owner/name, got "${value}"`);
+  return `${match[1]}/${match[2]}`;
+}
+
+function positiveInt(name: string, value: string): number {
+  const parsed = Number(value);
+  if (!Number.isInteger(parsed) || parsed <= 0) throw new ConfigError(`${name} must be a positive whole number, got "${value}"`);
+  return parsed;
+}
+
+function bool(name: string, value: string): boolean {
+  const normalized = value.trim().toLowerCase();
+  if (["true", "1", "yes"].includes(normalized)) return true;
+  if (["false", "0", "no"].includes(normalized)) return false;
+  throw new ConfigError(`${name} must be true or false, got "${value}"`);
+}
+
+export function loadConfig(env: Env): Config {
+  const missing = REQUIRED.filter((key) => !env[key]?.trim());
+  if (missing.length > 0) throw new ConfigError(`Missing settings in .env: ${missing.join(", ")} (see .env.example)`);
+  const get = (key: (typeof REQUIRED)[number]): string => (env[key] ?? "").trim();
+  const repoPath = get("TARGET_REPO_PATH");
+  return {
+    sonarToken: get("SONAR_TOKEN"),
+    githubToken: get("GITHUB_TOKEN"),
+    sonarProjectKey: get("SONAR_PROJECT_KEY"),
+    targetRepo: parseRepo(get("TARGET_REPO")),
+    targetRepoPath: isAbsolute(repoPath) ? repoPath : resolve(repoPath),
+    baseBranch: get("BASE_BRANCH"),
+    sonarPrAnalysis: bool("SONAR_PR_ANALYSIS", get("SONAR_PR_ANALYSIS")),
+    maxFixesPerNight: positiveInt("MAX_FIXES_PER_NIGHT", get("MAX_FIXES_PER_NIGHT")),
+    cycleMinutes: positiveInt("CYCLE_MINUTES", get("CYCLE_MINUTES")),
+    tirionBin: env.TIRION_BIN?.trim() || "tirion",
+    tirionAccess: env.TIRION_ACCESS?.trim() || "auto",
+    tirionPassEnv: (env.TIRION_PASS_ENV ?? "").split(",").map((name) => name.trim()).filter(Boolean),
+    gateTimeoutMinutes: env.GATE_TIMEOUT_MINUTES ? positiveInt("GATE_TIMEOUT_MINUTES", env.GATE_TIMEOUT_MINUTES) : 60
+  };
+}
+
+/** Returns a function that replaces every secret value (and its basic-auth encodings) with `***`. */
+export function createRedactor(secrets: readonly string[]): (text: string) => string {
+  const values = secrets
+    .filter((secret) => secret.length >= 4)
+    .flatMap((secret) => [
+      secret,
+      Buffer.from(`${secret}:`).toString("base64"),
+      Buffer.from(`x-access-token:${secret}`).toString("base64")
+    ])
+    .sort((a, b) => b.length - a.length);
+  return (text) => values.reduce((out, value) => out.split(value).join("***"), text);
+}
