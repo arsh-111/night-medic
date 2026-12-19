@@ -23,6 +23,11 @@ const MAX_CAPTURE = 256 * 1024;
 
 const keepTail = (text: string): string => (text.length > MAX_CAPTURE ? text.slice(-MAX_CAPTURE) : text);
 
+/** Absolute path of a Windows system tool, so it is never looked up through PATH. */
+export function windowsSystemTool(relativePath: string): string {
+  return join(process.env.SystemRoot ?? "C:\\Windows", "System32", relativePath);
+}
+
 /** Kills a process and its children. On Windows `child.kill()` leaves grandchildren running, so use taskkill /T. */
 export function killTree(pid: number): Promise<void> {
   if (process.platform !== "win32") {
@@ -34,7 +39,7 @@ export function killTree(pid: number): Promise<void> {
     return Promise.resolve();
   }
   return new Promise((resolveKill) => {
-    execFile("taskkill", ["/PID", String(pid), "/T", "/F"], { windowsHide: true }, () => resolveKill());
+    execFile(windowsSystemTool("taskkill.exe"), ["/PID", String(pid), "/T", "/F"], { windowsHide: true }, () => resolveKill());
   });
 }
 

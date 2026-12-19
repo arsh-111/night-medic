@@ -40,6 +40,7 @@ describe("config", () => {
   it("accepts the usual repository spellings", () => {
     assert.equal(parseRepo("org/JanVaani"), "org/JanVaani");
     assert.equal(parseRepo("git@github.com:org/JanVaani.git"), "org/JanVaani");
+    assert.equal(parseRepo("https://github.com/org/JanVaani//"), "org/JanVaani");
     assert.throws(() => parseRepo("JanVaani"), ConfigError);
   });
 

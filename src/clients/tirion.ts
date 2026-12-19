@@ -5,7 +5,7 @@ import {
   SubagentSupervisor,
   createShellSubagentProfile
 } from "@future-agi/omega-core";
-import { killTree } from "./exec.ts";
+import { killTree, windowsSystemTool } from "./exec.ts";
 
 export const FIX_TIMEOUT_MS = 10 * 60_000;
 
@@ -135,7 +135,7 @@ export function findProcessesWithMarker(bin: string, marker: string): Promise<nu
     "Where-Object { $_.CommandLine -and $_.CommandLine.Contains($env:NM_MARKER) } | ForEach-Object { $_.ProcessId }";
   return new Promise((resolvePids) => {
     execFile(
-      "powershell.exe",
+      windowsSystemTool("WindowsPowerShell\\v1.0\\powershell.exe"),
       ["-NoProfile", "-NonInteractive", "-Command", script],
       { env: { ...process.env, NM_IMAGE: image, NM_MARKER: marker }, windowsHide: true, timeout: 30_000 },
       (error, stdout) => {

@@ -42,11 +42,18 @@ type Env = Readonly<Record<string, string | undefined>>;
 
 /** Accepts `owner/name`, `https://github.com/owner/name(.git)` or `git@github.com:owner/name.git`. */
 export function parseRepo(value: string): string {
-  const trimmed = value.trim().replace(/\.git$/, "").replace(/\/+$/, "");
-  const match = /(?:github\.com[/:])?([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)$/.exec(trimmed);
-  if (!match) throw new ConfigError(`TARGET_REPO must look like owner/name, got "${value}"`);
-  return `${match[1]}/${match[2]}`;
+  let trimmed = value.trim();
+  if (trimmed.endsWith(".git")) trimmed = trimmed.slice(0, -".git".length);
+  while (trimmed.endsWith("/")) trimmed = trimmed.slice(0, -1);
+  const slash = trimmed.lastIndexOf("/");
+  const name = trimmed.slice(slash + 1);
+  // The owner is the run of name characters right before the last slash (after `github.com/` or `github.com:`).
+  const owner = slash === -1 ? "" : (trimmed.slice(0, slash).split(/[^\w.-]/).at(-1) ?? "");
+  if (!REPO_PART.test(owner) || !REPO_PART.test(name)) throw new ConfigError(`TARGET_REPO must look like owner/name, got "${value}"`);
+  return `${owner}/${name}`;
 }
+
+const REPO_PART = /^[\w.-]+$/;
 
 function positiveInt(name: string, value: string): number {
   const parsed = Number(value);
