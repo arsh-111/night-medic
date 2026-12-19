@@ -85,6 +85,24 @@ describe("morning report", () => {
     assert.match(empty, /## Needs a human \(0\)\n_none_/);
   });
 
+  it("lists paused cycles and session store warnings, and says no attempts were spent", () => {
+    const paused = buildMorningReport({
+      nightId: NIGHT,
+      window: nightWindow(NIGHT),
+      generatedAt: new Date(at(6)),
+      records: [],
+      events: [
+        { ts: at(23), agent: "crew", event: "warning", result: "session store", detail: "backed up to x.bak-1 and starting fresh" },
+        { ts: at(23, 5), agent: "crew", event: "cycle_paused", issueKey: "A", result: "paused: infrastructure error", detail: "spawn tirion ENOENT" }
+      ]
+    });
+    assert.match(paused, /Cycles paused by infrastructure errors: \*\*1\*\* \(no issue attempts were spent on them\)/);
+    assert.match(paused, /## Paused: infrastructure errors \(2\)/);
+    assert.match(paused, /warning: backed up to x\.bak-1/);
+    assert.match(paused, /paused: infrastructure error `A`: spawn tirion ENOENT/);
+    assert.doesNotMatch(markdown, /Paused: infrastructure errors/);
+  });
+
   it("formats durations", () => {
     assert.equal(formatDuration(45 * 60_000), "45m");
     assert.equal(formatDuration(125 * 60_000), "2h 5m");

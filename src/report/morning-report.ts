@@ -46,6 +46,8 @@ export function buildMorningReport(input: ReportInput): string {
   const retries = touched.reduce((sum, record) => sum + Math.max(0, record.attempt - 1), 0);
 
   const recovery = events.filter((event) => RECOVERY_EVENTS.has(event.event));
+  const paused = events.filter((event) => event.event === "cycle_paused");
+  const warnings = events.filter((event) => event.event === "warning");
   const errors = events.filter((event) => /error$/.test(event.event));
   const starts = events.filter((event) => event.event === "process_start");
   const crashes = events.filter((event) => event.event === "crash" || event.event === "crash_recovery");
@@ -63,6 +65,7 @@ export function buildMorningReport(input: ReportInput): string {
     `- Failed: **${failed.length}**`,
     ...(dryRuns.length ? [`- Dry run, committed locally only: **${dryRuns.length}**`] : []),
     ...(inProgress.length ? [`- Still in progress when this was written: **${inProgress.length}**`] : []),
+    ...(paused.length ? [`- Cycles paused by infrastructure errors: **${paused.length}** (no issue attempts were spent on them)`] : []),
     `- Retries used: ${retries}; process starts: ${starts.length}; crash recoveries: ${crashes.length}`,
     `- Total time: ${first && last ? `${formatDuration(Date.parse(last) - Date.parse(first))} (${time(first)} to ${time(last)} UTC)` : "no activity logged"}`,
     ""
@@ -73,6 +76,17 @@ export function buildMorningReport(input: ReportInput): string {
   lines.push(...section("Confirmed closed by SonarQube", confirmed.map((record) => `- ${prLink(record)} ${issueLine(record)}`), "none yet; SonarQube confirms after a PR is merged"));
   lines.push(...section("Needs a human", needsHuman.map((record) => `- ${issueLine(record)} ${record.prUrl ? `${prLink(record)} ` : ""}: ${record.reason ?? "no reason recorded"}`), "none"));
   lines.push(...section("Failures", [...failed.map((record) => `- ${issueLine(record)}: ${record.reason ?? "no reason recorded"}`), ...errors.map((event) => `- ${time(event.ts)} ${event.agent} ${event.event}${event.issueKey ? ` \`${event.issueKey}\`` : ""}: ${event.detail ?? event.result ?? ""}`)], "none"));
+  if (paused.length || warnings.length) {
+    lines.push(
+      ...section(
+        "Paused: infrastructure errors",
+        [...paused, ...warnings]
+          .sort((a, b) => a.ts.localeCompare(b.ts))
+          .map((event) => `- ${time(event.ts)} ${event.event === "warning" ? "warning" : (event.result ?? "paused")}${event.issueKey ? ` \`${event.issueKey}\`` : ""}: ${event.detail ?? ""}`),
+        "none"
+      )
+    );
+  }
   if (dryRuns.length) lines.push(...section("Dry run", dryRuns.map((record) => `- ${issueLine(record)} on branch \`${record.branch}\``), "none"));
   if (inProgress.length) lines.push(...section("Still in progress", inProgress.map((record) => `- ${issueLine(record)}: ${record.stage} (attempt ${record.attempt})`), "none"));
   lines.push(...section("Crashes and resumes", recovery.map((event) => `- ${time(event.ts)} ${event.event}${event.issueKey ? ` \`${event.issueKey}\`` : ""}${event.result ? `: ${event.result}` : ""}`), "no restarts"));

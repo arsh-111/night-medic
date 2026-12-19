@@ -72,8 +72,10 @@ export async function checkChange(ctx: CrewContext, key: string, attempt: number
   }
   record = ctx.ledger.update(key, { checks, checksPassed: failed.length === 0 });
   if (failed.length > 0) {
+    // Decide first: a paused cycle leaves the change in place so the check can resume; a retry starts from a clean branch.
+    const next = retryOrNeedsHuman(ctx, record, "gatekeeper", `checks failed: ${failed.map((check) => check.name).join(", ")}`, Date.now() - started);
     await ctx.git.discardChanges();
-    return outcome(retryOrNeedsHuman(ctx, record, "gatekeeper", `checks failed: ${failed.map((check) => check.name).join(", ")}`, Date.now() - started));
+    return outcome(next);
   }
   ctx.log.write({ agent: "gatekeeper", event: "checks_passed", issueKey: key, stage: "checking", result: `${checks.length} check(s)`, durationMs: Date.now() - started });
   return outcome(record);

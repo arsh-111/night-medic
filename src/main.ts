@@ -2,6 +2,7 @@ import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import type { CrewContext } from "./agents/context.ts";
+import { CircuitBreaker, DEFAULT_RETRY_DELAYS_MS } from "./agents/breaker.ts";
 import { TargetChecks } from "./agents/checks.ts";
 import { Crew } from "./agents/crew.ts";
 import { writeMorningReport } from "./agents/reporter.ts";
@@ -14,10 +15,11 @@ import { ConfigError, createRedactor, loadConfig, type Config } from "./config.t
 import { RunLog } from "./log.ts";
 import { CheckpointStore } from "./state/checkpoints.ts";
 import { Ledger } from "./state/ledger.ts";
+import { requeueInfrastructureFailures } from "./state/requeue.ts";
 import { CycleSchedule } from "./state/schedule.ts";
 import { sleep } from "./time.ts";
 
-type Mode = "start" | "crew" | "once" | "dry-run" | "report";
+type Mode = "start" | "crew" | "once" | "dry-run" | "report" | "requeue";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const RUNS_DIR = join(ROOT, "runs");
@@ -41,6 +43,15 @@ async function assertSafeCheckout(git: GitClient, config: Config): Promise<void>
   }
 }
 
+/** `--max-issues N` (dry run): work at most N issues. Without it, no limit beyond MAX_FIXES_PER_NIGHT. */
+function maxIssuesArg(argv: readonly string[]): number {
+  const index = argv.indexOf("--max-issues");
+  if (index === -1) return Number.POSITIVE_INFINITY;
+  const value = Number(argv[index + 1]);
+  if (!Number.isInteger(value) || value <= 0) throw new ConfigError(`--max-issues needs a positive whole number, got "${argv[index + 1] ?? ""}"`);
+  return value;
+}
+
 async function runCrew(mode: "crew" | "once" | "dry-run"): Promise<void> {
   loadEnv();
   const config = loadConfig(process.env);
@@ -55,7 +66,8 @@ async function runCrew(mode: "crew" | "once" | "dry-run"): Promise<void> {
     sessionStorePath: join(dir, "subagent-sessions.json"),
     bin: config.tirionBin,
     access: config.tirionAccess,
-    passEnv: config.tirionPassEnv
+    passEnv: config.tirionPassEnv,
+    onWarning: (message) => log.write({ agent: "crew", event: "warning", result: "session store", detail: message })
   });
   const git = new GitClient(exec, config.targetRepoPath, config.baseBranch, config.githubToken);
   const ctx: CrewContext = {
@@ -68,7 +80,8 @@ async function runCrew(mode: "crew" | "once" | "dry-run"): Promise<void> {
       gateTimeoutMinutes: config.gateTimeoutMinutes,
       dryRun,
       maxAttempts: 3,
-      gatePollMs: 60_000
+      gatePollMs: 60_000,
+      retryDelaysMs: DEFAULT_RETRY_DELAYS_MS
     },
     ledger,
     checkpoints: new CheckpointStore(join(dir, "checkpoints")),
@@ -78,6 +91,7 @@ async function runCrew(mode: "crew" | "once" | "dry-run"): Promise<void> {
     sonar: new SonarClient(config.sonarToken, config.sonarProjectKey),
     codingAgent: tirion,
     checks: new TargetChecks(exec, config.targetRepoPath),
+    breaker: new CircuitBreaker(),
     now: () => new Date(),
     sleep: (ms) => sleep(ms, stop.signal)
   };
@@ -106,6 +120,7 @@ async function runCrew(mode: "crew" | "once" | "dry-run"): Promise<void> {
 
   log.write({ agent: "crew", event: "process_start", result: mode, detail: `pid ${process.pid}${process.env.NIGHT_MEDIC_RESTART ? `, restart ${process.env.NIGHT_MEDIC_RESTART}` : ""}` });
   await assertSafeCheckout(git, config);
+  await tirion.prepare();
   const swept = await tirion.sweepStale();
   if (swept > 0) log.write({ agent: "crew", event: "crash_recovery", result: `${swept} stale Tirion session(s) marked failed` });
 
@@ -116,9 +131,9 @@ async function runCrew(mode: "crew" | "once" | "dry-run"): Promise<void> {
       report();
       await crew.runForever(new CycleSchedule(dir, config.cycleMinutes), stop.signal, report);
     } else {
-      const limit = mode === "once" ? 1 : Number.POSITIVE_INFINITY;
+      const limit = mode === "once" ? 1 : maxIssuesArg(process.argv);
       const recovered = await crew.recoverUnfinished(limit);
-      if (recovered < limit) await crew.runCycle(limit - recovered);
+      if (!recovered.paused && recovered.processed < limit) await crew.runCycle(limit - recovered.processed);
     }
   } finally {
     report();
@@ -161,6 +176,20 @@ async function watchdog(): Promise<void> {
   }
 }
 
+/** `npm run requeue -- [--dry-run] [--limit N] [issue keys...]`: put back issues an infrastructure fault marked needs_human. */
+function requeue(args: readonly string[]): void {
+  loadEnv();
+  const dryRun = args.includes("--dry-run");
+  const limitAt = args.indexOf("--limit");
+  const limit = limitAt === -1 ? Number.POSITIVE_INFINITY : Number(args[limitAt + 1]);
+  if (!(limit > 0)) throw new ConfigError(`--limit needs a positive number, got "${args[limitAt + 1] ?? ""}"`);
+  const keys = args.filter((arg, index) => !arg.startsWith("--") && (limitAt === -1 || index !== limitAt + 1));
+  const log = new RunLog(RUNS_DIR, createRedactor([process.env.SONAR_TOKEN ?? "", process.env.GITHUB_TOKEN ?? ""]));
+  const requeued = requeueInfrastructureFailures(new Ledger(join(stateDir(dryRun), "issues")), { keys, limit });
+  for (const key of requeued) log.write({ agent: "crew", event: "requeued", issueKey: key, stage: "queued", result: "was needs_human because of an infrastructure error" });
+  console.log(`Requeued ${requeued.length} issue(s)${dryRun ? " in the dry-run state" : ""}.`);
+}
+
 async function main(): Promise<void> {
   const mode = (process.argv[2] ?? "start") as Mode;
   try {
@@ -169,8 +198,9 @@ async function main(): Promise<void> {
       loadEnv();
       const dryRun = process.argv.includes("--dry-run");
       console.log(`Wrote ${writeMorningReport({ ledger: new Ledger(join(stateDir(dryRun), "issues")), runsDir: RUNS_DIR, dryRun }, process.argv.find((arg) => /^\d{4}-\d{2}-\d{2}$/.test(arg)))}`);
-    } else if (mode === "crew" || mode === "once" || mode === "dry-run") await runCrew(mode);
-    else throw new ConfigError(`Unknown mode "${mode}". Use start, once, dry-run or report.`);
+    } else if (mode === "requeue") requeue(process.argv.slice(3));
+    else if (mode === "crew" || mode === "once" || mode === "dry-run") await runCrew(mode);
+    else throw new ConfigError(`Unknown mode "${mode}". Use start, once, dry-run, report or requeue.`);
   } catch (error) {
     const redact = createRedactor([process.env.SONAR_TOKEN ?? "", process.env.GITHUB_TOKEN ?? ""]);
     console.error(redact(error instanceof Error ? error.message : String(error)));

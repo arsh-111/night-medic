@@ -20,6 +20,14 @@ const until = async (condition: () => boolean, ms = 5_000): Promise<void> => {
   }
 };
 
+/** Runs attempts until the issue leaves `queued` (the crew does this, with backoff, in production). */
+async function processUntilSettled(ctx: CrewContext, key: string) {
+  const workflow = new IssueWorkflow(ctx);
+  let record = await workflow.process(key);
+  for (let i = 0; i < 10 && record.stage === "queued"; i += 1) record = await workflow.process(key);
+  return record;
+}
+
 /** What a restarted process sees: the same disk and the same outside world (git, GitHub), but fresh in-memory objects. */
 function restart(crew: TestCrew): CrewContext {
   return {
@@ -104,7 +112,7 @@ describe("issue workflow", () => {
     const crew = testCrew();
     queue(crew);
     crew.checks.results = [{ name: "npm test (frontend)", ok: false, summary: "exit 1" }];
-    const record = await new IssueWorkflow(crew.ctx).process(ISSUE.key);
+    const record = await processUntilSettled(crew.ctx, ISSUE.key);
     assert.equal(record.stage, "needs_human");
     assert.equal(record.attempt, 3);
     assert.equal(crew.agent.runs.length, 3);
@@ -116,7 +124,7 @@ describe("issue workflow", () => {
     const crew = testCrew({ maxAttempts: 2 });
     queue(crew);
     crew.agent.result = "timed_out";
-    const record = await new IssueWorkflow(crew.ctx).process(ISSUE.key);
+    const record = await processUntilSettled(crew.ctx, ISSUE.key);
     assert.equal(record.stage, "needs_human");
     assert.match(record.reason ?? "", /timed out/);
     assert.equal(crew.agent.runs.length, 2);

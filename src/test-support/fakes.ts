@@ -1,6 +1,7 @@
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { CircuitBreaker } from "../agents/breaker.ts";
 import type { CheckRunner, CrewContext, CrewSettings } from "../agents/context.ts";
 import type { GitApi } from "../clients/git.ts";
 import type { GitHubApi, NewPullRequest, PullRequest } from "../clients/github.ts";
@@ -100,6 +101,11 @@ export class FakeAgent implements CodingAgent {
   readonly runs: string[] = [];
   /** Never return from the next fix(): the test abandons the run, which leaves on disk exactly what a killed process leaves. */
   hangNext = false;
+  /** Report this setup problem from every fix() (Tirion missing, not signed in). */
+  infrastructure?: string;
+  /** Throw this from every fix() (for example the session store error). */
+  throwError?: Error;
+  prepared = 0;
   readonly git: FakeGit;
   constructor(git: FakeGit) {
     this.git = git;
@@ -111,9 +117,12 @@ export class FakeAgent implements CodingAgent {
       this.git.changed = [request.file, "half-edited.ts"];
       return new Promise<FixResult>(() => undefined);
     }
+    if (this.throwError) throw this.throwError;
+    if (this.infrastructure) return { status: "failed", exitCode: 1, durationMs: 5, summary: this.infrastructure, infrastructure: this.infrastructure };
     if (this.result === "succeeded") this.git.changed = this.touch ? this.touch(request) : [request.file];
     return { status: this.result, exitCode: this.result === "succeeded" ? 0 : 1, durationMs: 5, summary: this.result };
   }
+  async prepare() { this.prepared += 1; }
   async stopOrphans() { return 0; }
   async sweepStale() { return 0; }
 }
@@ -137,6 +146,8 @@ export interface TestCrew {
   checks: FakeChecks;
   log: MemoryLog;
   dir: string;
+  /** The crew's clock: `sleep(ms)` moves it forward and records `ms`. */
+  clock: { ms: number; sleeps: number[] };
 }
 
 export function testCrew(settings: Partial<CrewSettings> = {}, dir = tempDir()): TestCrew {
@@ -146,8 +157,9 @@ export function testCrew(settings: Partial<CrewSettings> = {}, dir = tempDir()):
   const agent = new FakeAgent(git);
   const checks = new FakeChecks();
   const log = new MemoryLog();
+  const clock = { ms: Date.now(), sleeps: [] as number[] };
   const ctx: CrewContext = {
-    settings: { repoPath: dir, baseBranch: "main", sonarProjectKey: "proj", sonarPrAnalysis: false, maxFixesPerNight: 5, gateTimeoutMinutes: 60, dryRun: false, maxAttempts: 3, gatePollMs: 0, ...settings },
+    settings: { repoPath: dir, baseBranch: "main", sonarProjectKey: "proj", sonarPrAnalysis: false, maxFixesPerNight: 5, gateTimeoutMinutes: 60, dryRun: false, maxAttempts: 3, gatePollMs: 0, retryDelaysMs: [0, 0], ...settings },
     ledger: new Ledger(join(dir, "issues")),
     checkpoints: new CheckpointStore(join(dir, "checkpoints")),
     log,
@@ -156,8 +168,12 @@ export function testCrew(settings: Partial<CrewSettings> = {}, dir = tempDir()):
     sonar,
     codingAgent: agent,
     checks,
-    now: () => new Date(),
-    sleep: async () => undefined
+    breaker: new CircuitBreaker(),
+    now: () => new Date(clock.ms),
+    sleep: async (ms) => {
+      clock.sleeps.push(ms);
+      clock.ms += ms;
+    }
   };
-  return { ctx, git, github, sonar, agent, checks, log, dir };
+  return { ctx, git, github, sonar, agent, checks, log, dir, clock };
 }

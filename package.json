@@ -12,6 +12,7 @@
     "once": "node src/main.ts once",
     "dry-run": "node src/main.ts dry-run",
     "report": "node src/main.ts report",
+    "requeue": "node src/main.ts requeue",
     "typecheck": "tsc --noEmit -p .",
     "test": "node --test \"src/**/*.test.ts\""
   },

@@ -1,4 +1,5 @@
 import type { IssueRecord } from "../state/ledger.ts";
+import { InfrastructureError } from "./breaker.ts";
 import { retryOrNeedsHuman, needsHuman, type CrewContext } from "./context.ts";
 
 export interface StepOutcome {
@@ -58,6 +59,7 @@ export async function runFix(ctx: CrewContext, key: string, attempt: number): Pr
   ctx.log.write({ agent: "fixer", event: "tirion_start", issueKey: key, stage: "fixing", result: `attempt ${attempt}` });
   const result = await ctx.codingAgent.fix({ key, rule: record.rule, message: record.message, file: record.file, ...(record.line !== undefined ? { line: record.line } : {}) });
   ctx.log.write({ agent: "fixer", event: "tirion_finish", issueKey: key, stage: "fixing", result: `${result.status} (exit ${result.exitCode})`, durationMs: result.durationMs });
+  if (result.infrastructure !== undefined) throw new InfrastructureError(`Tirion could not run: ${result.infrastructure}`);
   if (result.status !== "succeeded") {
     const reason = result.status === "timed_out" ? "Tirion timed out after 10 minutes" : `Tirion ${result.status} (exit ${result.exitCode})`;
     record = retryOrNeedsHuman(ctx, record, "fixer", reason, result.durationMs);

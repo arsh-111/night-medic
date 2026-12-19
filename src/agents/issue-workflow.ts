@@ -11,6 +11,7 @@ import {
   type AgentWorkflowRunOutput
 } from "@future-agi/omega-core";
 import { isUnfinished, type IssueRecord } from "../state/ledger.ts";
+import { CyclePausedError } from "./breaker.ts";
 import { errorMessage, needsHuman, retryOrNeedsHuman, type CrewContext } from "./context.ts";
 import { prepareBranch, runFix, type StepOutcome } from "./fixer.ts";
 import { awaitQualityGate, checkChange, publishFix } from "./gatekeeper.ts";
@@ -26,8 +27,6 @@ const STEPS: readonly { readonly id: string; readonly description: string; reado
   { id: "await_gate", description: "Gatekeeper: wait for the SonarQube quality gate on a draft PR.", handler: awaitQualityGate }
 ];
 
-const MAX_ATTEMPT_LOOPS = 10;
-
 /**
  * One Omega workflow per issue attempt (cookbook 39): every hand-off is a tool step, the runner checkpoints after each one,
  * and `CheckpointStore.saver` writes the checkpoint to disk before the next step starts. The ledger is the source of truth for
@@ -37,6 +36,8 @@ export class IssueWorkflow {
   readonly #ctx: CrewContext;
   readonly #runtime: OmegaRuntime;
   readonly #workflow: AgentWorkflow;
+  /** The error a step threw in the current attempt; the workflow itself keeps only its text. */
+  #lastError: unknown;
 
   constructor(ctx: CrewContext) {
     this.#ctx = ctx;
@@ -48,8 +49,13 @@ export class IssueWorkflow {
           description: step.description,
           inputSchema: { key: "string", attempt: "integer" },
           execute: async ({ key, attempt }: { key: string; attempt: number }) => {
-            const result = await step.handler(ctx, key, attempt);
-            return { key: result.key, stage: result.stage, skipped: result.skipped ?? false };
+            try {
+              const result = await step.handler(ctx, key, attempt);
+              return { key: result.key, stage: result.stage, skipped: result.skipped ?? false };
+            } catch (error) {
+              this.#lastError = error;
+              throw error;
+            }
           }
         })
       );
@@ -86,36 +92,42 @@ export class IssueWorkflow {
     return runner.run(this.#workflow, { input: { key: record.key, attempt: record.attempt } });
   }
 
-  /** Works an issue until it is finished for tonight: PR opened, needs human, failed, or (dry run) committed locally. */
+  /**
+   * Runs one attempt of an issue. A failed attempt leaves it queued for a retry (after a backoff), or needs_human once its
+   * attempts are used up; the crew decides when the retry runs. Throws CyclePausedError when the circuit breaker stops the
+   * cycle: the issue then keeps its stage and attempt, and resumes from its checkpoint next cycle.
+   */
   async process(key: string): Promise<IssueRecord> {
-    for (let loop = 0; loop < MAX_ATTEMPT_LOOPS; loop += 1) {
-      const record = this.#ctx.ledger.get(key);
-      if (!isUnfinished(record)) return record;
-      const started = Date.now();
-      let output: AgentWorkflowRunOutput | undefined;
-      let failure: string | undefined;
-      try {
-        output = await this.#runAttempt(record);
-        if (output.status === "failed") {
-          const step = output.steps.findLast((candidate) => candidate.status === "failed");
-          failure = `${step?.nodeId ?? "workflow"} failed: ${step?.error ?? output.statusReason ?? "unknown error"}`;
-        }
-      } catch (error) {
-        failure = `workflow error: ${errorMessage(error)}`;
-      }
-      if (failure) this.#endAttemptAfterError(key, failure, Date.now() - started);
-      const after = this.#ctx.ledger.get(key);
-      this.#ctx.log.write({ agent: "crew", event: "attempt_end", issueKey: key, stage: after.stage, result: failure ?? output?.status ?? "done", durationMs: Date.now() - started });
-      if (after.stage !== "queued") return after;
-    }
     const record = this.#ctx.ledger.get(key);
-    return isUnfinished(record) ? needsHuman(this.#ctx, record, "crew", "too many attempts") : record;
+    if (!isUnfinished(record)) return record;
+    const started = Date.now();
+    this.#lastError = undefined;
+    let output: AgentWorkflowRunOutput | undefined;
+    let failure: string | undefined;
+    try {
+      output = await this.#runAttempt(record);
+      if (output.status === "failed") {
+        const step = output.steps.findLast((candidate) => candidate.status === "failed");
+        failure = `${step?.nodeId ?? "workflow"} failed: ${step?.error ?? output.statusReason ?? "unknown error"}`;
+      }
+    } catch (error) {
+      this.#lastError ??= error;
+      failure = `workflow error: ${errorMessage(error)}`;
+    }
+    if (this.#lastError instanceof CyclePausedError) throw this.#lastError;
+    if (failure) this.#endAttemptAfterError(key, failure, Date.now() - started, this.#lastError);
+    const after = this.#ctx.ledger.get(key);
+    this.#ctx.log.write({ agent: "crew", event: "attempt_end", issueKey: key, stage: after.stage, result: failure ?? output?.status ?? "done", durationMs: Date.now() - started });
+    return after;
   }
 
-  #endAttemptAfterError(key: string, failure: string, durationMs: number): void {
+  #endAttemptAfterError(key: string, failure: string, durationMs: number, cause: unknown): void {
     const record = this.#ctx.ledger.get(key);
     if (!isUnfinished(record) || record.stage === "queued") return;
-    if (record.stage === "pr_opened") needsHuman(this.#ctx, record, "crew", failure, durationMs);
-    else retryOrNeedsHuman(this.#ctx, record, "crew", failure, durationMs);
+    const reason = cause ?? failure;
+    if (record.stage === "pr_opened") {
+      this.#ctx.breaker.checkInfrastructure(key, reason);
+      needsHuman(this.#ctx, record, "crew", failure, durationMs);
+    } else retryOrNeedsHuman(this.#ctx, record, "crew", failure, durationMs, reason);
   }
 }
